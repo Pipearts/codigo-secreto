@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -17,15 +18,22 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;line-height:1.1}
 h1 img{width:52px;height:52px;flex:none;border-radius:14px;filter:drop-shadow(0 4px 8px rgba(15,60,70,.3))}
 h1 small{display:block;font-size:.78rem;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:2px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--berry);outline-offset:2px}
-.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
-.lang button{border:0;background:none;padding:6px 12px;font-weight:600}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:8px;align-items:center;margin-left:auto}
+.tools>button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.2rem;display:grid;place-items:center}
+.tools>button[aria-pressed=true]{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
+.lang{display:flex;gap:6px}
+.lang button{width:50px;height:44px;padding:0;border:2px solid var(--line);background:var(--card);border-radius:12px;display:grid;place-items:center}
+.lang button[aria-pressed=true]{border-color:var(--gorse);box-shadow:0 0 0 2px var(--gorse)}
+.lang svg{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--teal)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal);padding:0}
+.chk{display:flex!important;align-items:center;gap:10px;grid-template-columns:none;color:var(--ink)!important;font-size:1rem!important}
 nav{display:flex;gap:2px;margin:16px 0;border-bottom:2px solid var(--line);overflow-x:auto}
 nav button{border:0;background:none;padding:10px 12px;font-weight:600;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
 nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gorse)}
@@ -65,7 +73,7 @@ nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gorse)
 h2.s{font-size:1.1rem;margin:22px 0 8px}
 .form{display:grid;gap:10px}
 .form label{display:grid;gap:4px;font-size:.85rem;color:var(--mute)}
-input{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;width:100%}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;width:100%}
 #em{font-size:1.6rem;text-align:center;width:96px}
 .fr{display:flex;gap:10px;align-items:end}
 .fr label:last-child{flex:1}
@@ -104,12 +112,17 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid v
 <div class="wrap">
   <header>
     <h1 id="ttl"></h1>
-    <div class="lang" role="group" aria-label="Idioma / Idioma">
-      <button data-l="es">Castellano</button><button data-l="gl">Galego</button>
+    <div class="tools">
+      <button id="tm" aria-pressed="false">🎵</button><button id="ts" aria-pressed="true">🔊</button>
+      <div class="lang" role="group" aria-label="Idioma / Idioma">
+        <button data-l="es" aria-label="Castellano" title="Castellano"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></button>
+        <button data-l="gl" aria-label="Galego" title="Galego"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M-3-2L33 22" stroke="#009fe3" stroke-width="5.5"/></svg></button>
+      </div>
     </div>
   </header>
   <nav role="tablist" id="nav"></nav>
   <main id="app"></main>
+  <p class="note" style="text-align:center;margin-top:28px">PIPEPLANS · v6 (sonido + banderas)</p>
 </div>
 <script>
 const P=[
@@ -119,19 +132,20 @@ const T=[[0, "🛌", "Hibernando", "Hibernando"], [2, "🌱", "Cervatillo", "Cer
 const I={
 es:{t:"PIPEPLANES",sub:"Tu diario de planes con sello propio",tabs:["Hoy","Calendario","Diplomas","Planes y datos"],today:"Hoy",done:"hechos",next:(t,k)=>`Faltan ${k} para «${t}»`,top:"Título máximo alcanzado",none:"Ningún Pipeplán este día.",edit:"Editar este día",month:n=>`${n} Pipeplanes este mes`,wd:["L","M","X","J","V","S","D"],best:n=>`Mejor día: ${n} Pipeplanes`,from:n=>`desde ${n} planes`,exp:"Exportar copia",imp:"Importar copia (fusiona, no borra)",ok:"Copia importada y fusionada",bad:"Archivo no válido",new:"¡Nuevo título!",go:"Seguir",loc:"es-ES",
  quick:"＋ Nuevo Pipeplán",np:"Nuevo Pipeplán",emo:"Emoji",nes:"Nombre (empieza por P)",ngl:"Nome en galego (opcional)",add:"Añadir Pipeplán",mine:"Mis Pipeplanes",none2:"Aún no has creado ninguno.",hide:"Ocultar",show:"Mostrar",hid:"oculto",eP:"El nombre debe empezar por P.",eE:"Elige un emoji.",eD:"Ya existe un Pipeplán con ese nombre.",added:n=>`«${n}» añadido`,
- data:"Tus datos",dtxt:"Se guardan solos en este dispositivo. Exporta una copia de vez en cuando para no perder nunca tu registro.",prot:ok=>ok?"Almacenamiento protegido por el navegador: sí.":"Almacenamiento protegido por el navegador: no garantizado. Exporta copias.",fail:"Este navegador no permite guardar. Exporta tu copia ahora.",last:d=>`Última copia: ${d}`,never:"Todavía no has hecho ninguna copia.",ban:"Hace tiempo que no haces copia de seguridad.",cap:"📸 Capturar título",dl:"Descargar imagen",sh:"Compartir",cl:"Cerrar",note:"Nota del día",notePh:"Nota del día: ¿cómo fue?",streak:n=>`Racha: ${n} ${n===1?"día":"días"}`,f:["Todos","Pendientes","Hechos"],sCur:"Racha actual",sBest:"Mejor racha",sDays:"Días activos",sTot:"Pipeplanes totales",ed:"Editar",del:"Borrar",delq:"¿Borrar este Pipeplán y quitarlo también del historial?",sv:"Guardar cambios",cn:"Cancelar",ep:"Editar Pipeplán",mid:"Mi día en PIPEPLANES",pl:"Pipeplanes"},
+ data:"Tus datos",dtxt:"Se guardan solos en este dispositivo. Exporta una copia de vez en cuando para no perder nunca tu registro.",prot:ok=>ok?"Almacenamiento protegido por el navegador: sí.":"Almacenamiento protegido por el navegador: no garantizado. Exporta copias.",fail:"Este navegador no permite guardar. Exporta tu copia ahora.",last:d=>`Última copia: ${d}`,never:"Todavía no has hecho ninguna copia.",ban:"Hace tiempo que no haces copia de seguridad.",cap:"📸 Capturar título",dl:"Descargar imagen",sh:"Compartir",cl:"Cerrar",note:"Nota del día",notePh:"Nota del día: ¿cómo fue?",streak:n=>`Racha: ${n} ${n===1?"día":"días"}`,f:["Todos","Pendientes","Hechos"],sCur:"Racha actual",sBest:"Mejor racha",sDays:"Días activos",sTot:"Pipeplanes totales",ed:"Editar",del:"Borrar",delq:"¿Borrar este Pipeplán y quitarlo también del historial?",sv:"Guardar cambios",cn:"Cancelar",ep:"Editar Pipeplán",mid:"Mi día en PIPEPLANES",pl:"Pipeplanes",snd:"Sonido",sfx:"Efectos de sonido",sfxv:"Volumen de efectos",amb:"Ambiente de fondo",ambs:["Calma","Mar","Lluvia","Cuenco tibetano"],musv:"Volumen de la música",test:"Probar fanfarria",music:"Música ambiente",sfxl:"Sonidos"},
 gl:{t:"PIPEPLANS",sub:"O teu diario de plans con selo propio",tabs:["Hoxe","Calendario","Diplomas","Plans e datos"],today:"Hoxe",done:"feitos",next:(t,k)=>`Faltan ${k} para «${t}»`,top:"Título máximo acadado",none:"Ningún Pipeplan este día.",edit:"Editar este día",month:n=>`${n} Pipeplans este mes`,wd:["L","M","M","X","V","S","D"],best:n=>`Mellor día: ${n} Pipeplans`,from:n=>`dende ${n} plans`,exp:"Exportar copia",imp:"Importar copia (fusiona, non borra)",ok:"Copia importada e fusionada",bad:"Ficheiro non válido",new:"Novo título!",go:"Seguir",loc:"gl-ES",
  quick:"＋ Novo Pipeplan",np:"Novo Pipeplan",emo:"Emoji",nes:"Nome (comeza por P)",ngl:"Nome en galego (opcional)",add:"Engadir Pipeplan",mine:"Os meus Pipeplans",none2:"Aínda non creaches ningún.",hide:"Agochar",show:"Amosar",hid:"agochado",eP:"O nome debe comezar por P.",eE:"Escolle un emoji.",eD:"Xa existe un Pipeplan con ese nome.",added:n=>`«${n}» engadido`,
- data:"Os teus datos",dtxt:"Gárdanse sós neste dispositivo. Exporta unha copia de cando en vez para non perder nunca o teu rexistro.",prot:ok=>ok?"Almacenamento protexido polo navegador: si.":"Almacenamento protexido polo navegador: non garantido. Exporta copias.",fail:"Este navegador non permite gardar. Exporta a túa copia agora.",last:d=>`Última copia: ${d}`,never:"Aínda non fixeches ningunha copia.",ban:"Hai tempo que non fas copia de seguridade.",cap:"📸 Capturar título",dl:"Descargar imaxe",sh:"Compartir",cl:"Pechar",note:"Nota do día",notePh:"Nota do día: como foi?",streak:n=>`Racha: ${n} ${n===1?"día":"días"}`,f:["Todos","Pendentes","Feitos"],sCur:"Racha actual",sBest:"Mellor racha",sDays:"Días activos",sTot:"Pipeplans totais",ed:"Editar",del:"Borrar",delq:"Borrar este Pipeplan e quitalo tamén do historial?",sv:"Gardar cambios",cn:"Cancelar",ep:"Editar Pipeplan",mid:"O meu día en PIPEPLANS",pl:"Pipeplans"}
+ data:"Os teus datos",dtxt:"Gárdanse sós neste dispositivo. Exporta unha copia de cando en vez para non perder nunca o teu rexistro.",prot:ok=>ok?"Almacenamento protexido polo navegador: si.":"Almacenamento protexido polo navegador: non garantido. Exporta copias.",fail:"Este navegador non permite gardar. Exporta a túa copia agora.",last:d=>`Última copia: ${d}`,never:"Aínda non fixeches ningunha copia.",ban:"Hai tempo que non fas copia de seguridade.",cap:"📸 Capturar título",dl:"Descargar imaxe",sh:"Compartir",cl:"Pechar",note:"Nota do día",notePh:"Nota do día: como foi?",streak:n=>`Racha: ${n} ${n===1?"día":"días"}`,f:["Todos","Pendentes","Feitos"],sCur:"Racha actual",sBest:"Mellor racha",sDays:"Días activos",sTot:"Pipeplans totais",ed:"Editar",del:"Borrar",delq:"Borrar este Pipeplan e quitalo tamén do historial?",sv:"Gardar cambios",cn:"Cancelar",ep:"Editar Pipeplan",mid:"O meu día en PIPEPLANS",pl:"Pipeplans",snd:"Son",sfx:"Efectos de son",sfxv:"Volume dos efectos",amb:"Ambiente de fondo",ambs:["Calma","Mar","Chuvia","Cunca tibetana"],musv:"Volume da música",test:"Probar fanfarria",music:"Música ambiente",sfxl:"Sons"}
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const toD=k=>new Date(k+"T12:00:00");
-let S={lang:"es",days:{},custom:[],notes:{},lastExport:0},saveOK=true,persisted=null,flash=null,filt=0,editId=null;
+let S={lang:"es",days:{},custom:[],notes:{},snd:{},lastExport:0},saveOK=true,persisted=null,flash=null,filt=0,editId=null;
 try{const r=JSON.parse(localStorage.getItem("pipeplans-v1"));if(r&&r.days)S=Object.assign(S,r)}catch(e){}
 if(!Array.isArray(S.custom))S.custom=[];
 if(!S.notes||typeof S.notes!=="object")S.notes={};
+S.snd=Object.assign({sfx:true,sv:.8,mus:false,mv:.5,amb:"calma"},S.snd||{});
 const save=()=>{try{localStorage.setItem("pipeplans-v1",JSON.stringify(S));saveOK=true}catch(e){saveOK=false}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().then(v=>{persisted=v;if(tab===3)render()})}catch(e){}
 const L=()=>I[S.lang],li=()=>S.lang==="es"?0:1;
@@ -143,15 +157,114 @@ const cnt=k=>(S.days[k]||[]).length;
 const pid=v=>/^\d+$/.test(v)?+v:v;
 let tab=0,day=key(new Date()),calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),sel=day;
 
+// AUDIO START
+const AU={c:null,m:null};
+const mf=x=>440*2**((x-69)/12);
+function ctx(){
+  if(!AU.c){
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    const c=AU.c=new C(),cp=c.createDynamicsCompressor();
+    AU.out=c.createGain();AU.out.connect(cp);cp.connect(c.destination);
+    AU.sx=c.createGain();AU.mx=c.createGain();AU.sx.connect(AU.out);AU.mx.connect(AU.out);
+    const len=Math.floor(c.sampleRate*2.6),b=c.createBuffer(2,len,c.sampleRate);
+    for(let h=0;h<2;h++){const d=b.getChannelData(h);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    AU.rv=c.createConvolver();AU.rv.buffer=b;AU.rg=c.createGain();AU.rg.gain.value=.35;AU.rv.connect(AU.rg);AU.rg.connect(AU.out);
+    try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+    vol();
+  }
+  if(AU.c.state!=="running")AU.c.resume();
+  return AU.c;
+}
+function vol(){if(AU.c){AU.sx.gain.value=S.snd.sv;AU.mx.gain.value=S.snd.mv}}
+const wire=(n,bus,w)=>{n.connect(bus);if(w){const g=AU.c.createGain();g.gain.value=w;n.connect(g);g.connect(AU.rv)}};
+function nz(){const c=AU.c;if(!AU.nb){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=b}const s=c.createBufferSource();s.buffer=AU.nb;s.loop=true;return s}
+function bell(f,t,v,d,bus,w){
+  const c=AU.c,g=c.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  [[1,1],[2.01,.4],[2.76,.25],[5.4,.1]].forEach(([k,a])=>{const o=c.createOscillator(),h=c.createGain();o.frequency.value=f*k;h.gain.value=a;o.connect(h);h.connect(g);o.start(t);o.stop(t+d+.1)});
+  wire(g,bus,w);
+}
+function sfxMark(n){
+  const c=S.snd.sfx&&ctx();if(!c)return;vol();
+  const t=c.currentTime,k=(n-1)%15,f=261.63*2**(([0,2,4,7,9][k%5]+12*Math.floor(k/5))/12);
+  bell(f,t,.5,1.5,AU.sx,.5);bell(f*2,t+.07,.16,.8,AU.sx,.6);
+  const o=c.createOscillator(),g=c.createGain();
+  o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.14);
+  g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(AU.sx);o.start(t);o.stop(t+.25);
+}
+function sfxUn(){
+  const c=S.snd.sfx&&ctx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+  o.type="triangle";o.frequency.setValueAtTime(440,t);o.frequency.exponentialRampToValueAtTime(200,t+.14);
+  g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(AU.sx);o.start(t);o.stop(t+.2);
+}
+function sfxShot(){
+  const c=S.snd.sfx&&ctx();if(!c)return;const t=c.currentTime,s=nz(),f=c.createBiquadFilter(),g=c.createGain();
+  f.type="highpass";f.frequency.value=1800;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);
+  s.connect(f);f.connect(g);g.connect(AU.sx);s.start(t);s.stop(t+.12);
+}
+function sfxWin(idx){
+  const c=S.snd.sfx&&ctx();if(!c)return;vol();
+  const t=c.currentTime+.05,r=[0,2,4,5,7,9,11][idx%7],f=m=>261.63*2**((m+r)/12);
+  let o=c.createOscillator(),g=c.createGain();
+  o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.6);
+  g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g);g.connect(AU.sx);o.start(t);o.stop(t+1.9);
+  const s=nz(),bp=c.createBiquadFilter(),sg=c.createGain();
+  bp.type="bandpass";bp.Q.value=1.2;bp.frequency.setValueAtTime(300,t);bp.frequency.exponentialRampToValueAtTime(7000,t+1);
+  sg.gain.setValueAtTime(.0001,t);sg.gain.linearRampToValueAtTime(.3,t+.9);sg.gain.exponentialRampToValueAtTime(.001,t+1.5);
+  s.connect(bp);bp.connect(sg);sg.connect(AU.sx);s.start(t);s.stop(t+1.6);
+  [0,4,7,12,16,19,24].forEach((m,i)=>bell(f(m),t+.12+i*.085,.55,2.2,AU.sx,.7));
+  [0,4,7,12,16].forEach((m,i)=>{
+    const q=c.createOscillator(),fl=c.createBiquadFilter(),h=c.createGain();
+    q.type="sawtooth";q.frequency.value=f(m);q.detune.value=i%2?6:-6;fl.type="lowpass";fl.frequency.value=1700;
+    h.gain.setValueAtTime(.0001,t+.55);h.gain.linearRampToValueAtTime(.09,t+.75);h.gain.setValueAtTime(.09,t+1.8);h.gain.exponentialRampToValueAtTime(.001,t+3.4);
+    q.connect(fl);fl.connect(h);wire(h,AU.sx,.4);q.start(t+.55);q.stop(t+3.5);
+  });
+  bell(f(36),t+.9,.25,3.5,AU.sx,.9);bell(f(31),t+1,.2,3.5,AU.sx,.9);
+}
+function musStart(){
+  const c=ctx();if(!c||AU.m)return;vol();
+  const m=AU.m={t:[],n:[],g:c.createGain()},a=S.snd.amb,now=c.currentTime;
+  m.g.gain.setValueAtTime(0,now);m.g.gain.linearRampToValueAtTime(1,now+4);m.g.connect(AU.mx);
+  const pv=a==="calma"?.05:.032,ch=[[57,60,64,71],[53,57,60,64],[48,55,59,64],[55,59,62,66]];let ci=0;
+  const vox=[0,1,2,3].map(()=>{
+    const o1=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+    o1.type="sine";o2.type="triangle";o2.detune.value=7;f.type="lowpass";f.frequency.value=900;g.gain.value=pv;
+    o1.connect(f);o2.connect(f);f.connect(g);wire(g,m.g,.6);o1.start();o2.start();m.n.push(o1,o2);return [o1,o2];
+  });
+  const next=()=>{const h=ch[ci++%4];vox.forEach((v,i)=>v.forEach(o=>o.frequency.setTargetAtTime(mf(h[i]),c.currentTime,2.5)))};
+  next();m.t.push(setInterval(next,14000));
+  if(a!=="mar"){
+    const bw=a==="cuenco",pent=bw?[55,57,60,64]:[69,72,74,76,79,81];
+    const bl=()=>{bell(mf(pent[Math.random()*pent.length|0]),c.currentTime+.05,bw?.2:.06,bw?9:5,m.g,.9);m.tb=setTimeout(bl,bw?14000+Math.random()*8000:3500+Math.random()*5000)};
+    m.tb=setTimeout(bl,1500);
+  }
+  if(a==="mar"||a==="lluvia"){
+    const s=nz(),f=c.createBiquadFilter(),g=c.createGain();
+    if(a==="mar"){
+      f.type="lowpass";f.frequency.value=520;g.gain.value=.22;
+      const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.09;lg.gain.value=.18;l.connect(lg);lg.connect(g.gain);l.start();m.n.push(l);
+    }else{f.type="bandpass";f.frequency.value=3200;f.Q.value=.3;g.gain.value=.09}
+    s.connect(f);f.connect(g);g.connect(m.g);s.start();m.n.push(s);
+  }
+}
+function musStop(){
+  const m=AU.m;if(!m)return;AU.m=null;clearTimeout(m.tb);m.t.forEach(clearInterval);
+  m.g.gain.cancelScheduledValues(0);m.g.gain.setTargetAtTime(0,AU.c.currentTime,.5);
+  setTimeout(()=>{m.n.forEach(o=>{try{o.stop()}catch(e){}});m.g.disconnect()},2500);
+}
+function musToggle(){if(AU.m){S.snd.mus=false;musStop()}else{S.snd.mus=true;musStart()}save();render()}
+// AUDIO END
 function toggle(id){
   const a=(S.days[day]||[]).slice(),b=tier(a.length),at=a.indexOf(id);
   if(at<0)a.push(id);else a.splice(at,1);
   if(a.length)S.days[day]=a;else delete S.days[day];
   save();render();
+  if(at<0)sfxMark(a.length);else sfxUn();
   const f=tier(a.length);
   if(at<0&&f[0]>b[0])celebrate(f);
 }
 function celebrate(t){
+  setTimeout(()=>sfxWin(T.indexOf(t)),250);
   const o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");
   o.innerHTML=`<div class="box"><div class="badge"><i>${t[1]}</i></div><p>${L().new}</p><h3>${tn(t)}</h3><button class="cta alt" id="cap">${L().cap}</button><button class="cta" id="go">${L().go}</button></div>`;
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
@@ -189,6 +302,7 @@ function cardCanvas(k,logo){
   return c;
 }
 async function showCard(k){
+  sfxShot();
   try{await document.fonts.load('800 50px "Bricolage Grotesque"')}catch(e){}
   const logo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="icon-192.png"});
   const mk=c=>new Promise(r=>{try{c.toBlob(r,"image/png")}catch(e){r(null)}});
@@ -241,6 +355,12 @@ function viewSet(){
   <form class="form" id="nf" autocomplete="off"><div class="fr"><label>${l.emo}<input id="em" name="em" maxlength="12" value="${ec?esc(ec.e):""}" aria-label="${l.emo}"></label><label>${l.nes}<input name="es" maxlength="40" placeholder="P…" value="${ec?esc(ec.es):""}"></label></div><label>${l.ngl}<input name="gl" maxlength="40" placeholder="P…" value="${ec?esc(ec.gl||""):""}"></label><div class="row" style="margin:0"><button class="ib pri" type="submit">${ec?l.sv:l.add}</button>${ec?`<button class="ib" type="button" id="cn">${l.cn}</button>`:""}</div><div class="msg${flash&&flash.err?" err":""}" role="status">${flash?esc(flash.t):""}</div></form>
   <h2 class="s">${l.mine}</h2>
   ${S.custom.length?`<ul class="mine">${S.custom.map(c=>`<li class="${c.h?"off":""}"><span style="font-size:1.5rem">${esc(c.e)}</span><div>${esc(li()&&c.gl?c.gl:c.es)}${c.h?` <small>(${l.hid})</small>`:""}</div><button class="ib" data-ed="${c.id}">${l.ed}</button><button class="ib" data-h="${c.id}">${c.h?l.show:l.hide}</button><button class="ib" data-del="${c.id}" aria-label="${l.del}">🗑️</button></li>`).join("")}</ul>`:`<p class="note">${l.none2}</p>`}
+  <h2 class="s">${l.snd}</h2>
+  <div class="form"><label class="chk"><input type="checkbox" data-s="sfx" ${S.snd.sfx?"checked":""}>${l.sfx}</label>
+  <label>${l.sfxv}<input type="range" min="0" max="1" step=".05" data-s="sv" value="${S.snd.sv}"></label>
+  <label>${l.amb}<select data-s="amb">${l.ambs.map((x,i)=>{const v=["calma","mar","lluvia","cuenco"][i];return `<option value="${v}"${S.snd.amb===v?" selected":""}>${x}</option>`}).join("")}</select></label>
+  <label>${l.musv}<input type="range" min="0" max="1" step=".05" data-s="mv" value="${S.snd.mv}"></label>
+  <div class="row" style="margin:0"><button class="ib" id="tsfx">▶ ${l.test}</button><button class="ib" id="tmus">${AU.m?"⏸":"▶"} ${l.music}</button></div></div>
   <h2 class="s">${l.data}</h2>
   <p class="note">${l.dtxt}</p><p class="note">${saveOK?l.prot(persisted):l.fail}</p><p class="note">${le}</p>
   <div class="row"><button class="ib pri" id="ex">${l.exp}</button><button class="ib" id="im">${l.imp}</button><input type="file" id="fi" accept="application/json,.json" hidden></div>`;
@@ -251,6 +371,9 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lang));
   $("#nav").innerHTML=L().tabs.map((x,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${x}</button>`).join("");
   $("#app").innerHTML=[viewToday,viewCal,viewAwards,viewSet][tab]();
+  const tm=$("#tm"),ts=$("#ts");
+  tm.setAttribute("aria-pressed",!!AU.m);tm.setAttribute("aria-label",L().music);tm.title=L().music;
+  ts.setAttribute("aria-pressed",!!S.snd.sfx);ts.textContent=S.snd.sfx?"🔊":"🔇";ts.setAttribute("aria-label",L().sfxl);ts.title=L().sfxl;
 }
 function doExport(){
   const out=Object.assign({app:"pipeplans",v:2,exportedAt:new Date().toISOString()},S);
@@ -274,6 +397,9 @@ document.addEventListener("click",e=>{
   else if(x=g("[data-ed]")){editId=x.dataset.ed;flash=null;render();window.scrollTo(0,0)}
   else if(x=g("[data-del]")){if(confirm(L().delq)){const id=x.dataset.del;S.custom=S.custom.filter(c=>c.id!==id);for(const k in S.days){S.days[k]=S.days[k].filter(v=>v!==id);if(!S.days[k].length)delete S.days[k]}if(editId===id)editId=null;save();render()}}
   else if(g("#cn")){editId=null;flash=null;render()}
+  else if(g("#tm,#tmus"))musToggle();
+  else if(g("#ts")){S.snd.sfx=!S.snd.sfx;save();render();sfxMark(3)}
+  else if(g("#tsfx"))sfxWin(Math.floor(Math.random()*7));
   else if(g("#ex"))doExport();
   else if(g("#im"))$("#fi").click();
 });
@@ -302,8 +428,19 @@ document.addEventListener("change",e=>{
   r.readAsText(e.target.files[0]);
 });
 document.addEventListener("input",e=>{if(e.target.id==="nt"){const v=e.target.value;if(v.trim())S.notes[day]=v;else delete S.notes[day];save()}});
+document.addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.s;if(!k)return;
+  const v=e.target.type==="checkbox"?e.target.checked:e.target.type==="range"?+e.target.value:e.target.value;
+  S.snd[k]=v;save();vol();
+  if(k==="amb"&&AU.m){musStop();musStart()}
+  if(k==="sfx"){render();if(v)sfxMark(3)}
+});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.s==="sv")sfxMark(1)});
+document.addEventListener("click",e=>{if(S.snd.mus&&!AU.m&&!e.target.closest("#tm,#tmus")){musStart();render()}},{once:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AU.c&&AU.m&&AU.c.state!=="running")AU.c.resume()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=[...document.querySelectorAll(".ov")].pop();if(o)o.remove()}});
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(()=>{});}
+if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.delete(x))).catch(()=>{});
 render();
 </script>
 </body>
