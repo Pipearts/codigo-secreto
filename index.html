@@ -121,6 +121,7 @@ textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid v
   </header>
   <nav role="tablist" id="nav"></nav>
   <main id="app"></main>
+  <p class="note" style="text-align:center;margin-top:28px">PIPEPLANS · v5 (sonido + banderas)</p>
 </div>
 <script>
 const P=[
@@ -437,7 +438,7 @@ document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.s==
 document.addEventListener("click",e=>{if(S.snd.mus&&!AU.m&&!e.target.closest("#tm,#tmus")){musStart();render()}},{once:true});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AU.c&&AU.m&&AU.c.state!=="running")AU.c.resume()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=[...document.querySelectorAll(".ov")].pop();if(o)o.remove()}});
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)location.reload()})}
 render();
 </script>
 </body>
