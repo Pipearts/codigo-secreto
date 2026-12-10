@@ -189,7 +189,7 @@ details p{color:var(--mu);margin-top:6px}
 <div class="card" id="gview" hidden><div class="stage" id="gstage"></div><div class="orb" id="gorb"><span id="glab"></span></div></div>
 <p class="note" data-t="grpNote"></p>
 </section>
-<div class="card" id="vset" style="margin-top:30px"><h3 style="font-size:1.2rem" data-t="vset"></h3><div class="row" style="margin-top:8px"><select id="vsel"></select><button class="btn g" id="vtest" data-t="vtest"></button></div><p class="lead" id="vinfo" style="margin:8px 0 0"></p></div>
+<div class="card" id="vset" style="margin-top:30px"><h3 style="font-size:1.2rem" data-t="vset"></h3><div class="row" style="margin-top:8px"><select id="vself"></select><select id="vselm"></select><button class="btn g" id="vtest" data-t="vtest"></button><button class="btn g" id="vtestm" data-t="vtestm"></button></div><p class="lead" id="vinfo" style="margin:8px 0 0"></p></div>
 <div class="row" style="justify-content:center;margin-top:16px"><button class="btn g" id="exp" data-t="exp"></button></div>
 </main>
 
@@ -282,6 +282,8 @@ gl:[["Que é o chan pélvico","É o conxunto de músculos que pecha a parte baix
 ["Erros habituais","Contraer glúteos ou abdome, aguantar a respiración, facer forza cara abaixo no inverso, adestrar con dor e non relaxar de todo entre repeticións."],
 ["Frecuencia e progreso","Unha sesión ao día de 5 a 10 minutos, de catro a cinco días por semana. Sobe de nivel cando completes a sesión sen esforzo nin tensión durante unha semana."],
 ["Cando consultar","Se notas dor pélvica, dificultade ou dor ao ouriñar, escapes de ouriña ou molestias que non ceden, consulta cun profesional sanitario ou cun fisioterapeuta de chan pélvico. Esta app é educativa e non substitúe un diagnóstico."]]};
+Object.assign(I.es,{vtest:"Probar voz femenina",vtestm:"Probar voz masculina",vnomale:"Tu dispositivo no tiene ninguna voz masculina en este idioma: se simula bajando el tono. Para una voz masculina real, instala una en el sistema o usa los MP3 grabados."});
+Object.assign(I.gl,{vtest:"Probar voz feminina",vtestm:"Probar voz masculina",vnomale:"O teu dispositivo non ten ningunha voz masculina neste idioma: simúlase baixando o ton. Para unha voz masculina real, instala unha no sistema ou usa os MP3 gravados."});
 const MODS={es:["Introducción al tantra y sus tradiciones","Anatomía masculina integral","Anatomía del lingam: glande, prepucio, frenillo, cuerpos cavernosos, cuerpo esponjoso y raíz","Fisiología sexual masculina","Los siete chakras y su interpretación tradicional","Respiración consciente y diafragmática","Meditación y conciencia corporal","Suelo pélvico y ejercicios Kegel","Relajación muscular y control de tensiones","Masaje corporal integral","Masaje de espalda, piernas, pies, abdomen y glúteos","Introducción al masaje del lingam","Masaje tántrico genital: anatomía, sensibilidad, higiene, lubricación y comunicación","Meditación tántrica compartida","Prácticas para parejas y grupos de adultos","Integración de una sesión completa"],
 gl:["Introdución ao tantra e as súas tradicións","Anatomía masculina integral","Anatomía do lingam: glande, prepucio, freo, corpos cavernosos, corpo esponxoso e raíz","Fisioloxía sexual masculina","Os sete chakras e a súa interpretación tradicional","Respiración consciente e diafragmática","Meditación e conciencia corporal","Chan pélvico e exercicios Kegel","Relaxación muscular e control das tensións","Masaxe corporal integral","Masaxe de costas, pernas, pés, abdome e glúteos","Introdución á masaxe do lingam","Masaxe tántrica xenital: anatomía, sensibilidade, hixiene, lubricación e comunicación","Meditación tántrica compartida","Prácticas para parellas e grupos de adultos","Integración dunha sesión completa"]};
 
@@ -349,14 +351,17 @@ $('#vol').oninput=e=>{const v=+e.target.value;if(master)master.gain.value=v;file
 
 /* voice */
 let curAud=null,vq=0,vgen=0;
-function rankVoice(g){const vs=speechSynthesis.getVoices(),sel=localStorage.pz_voice;if(sel){const v=vs.find(x=>x.name===sel);if(v)return v}
-const pre=lang==='gl'?['gl']:['es-es','es'];let pool=vs.filter(v=>pre.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p)));if(!pool.length)pool=vs.filter(v=>v.lang.toLowerCase().startsWith('es'));
-const q=v=>(/natural|neural|online/i.test(v.name)?6:0)+(/premium|enhanced|siri|google/i.test(v.name)?3:0)+(v.lang.toLowerCase().startsWith('es-es')?1:0)+(g==='m'?(/jorge|alvaro|álvaro|pablo|diego|enrique|miguel|male|hombre/i.test(v.name)?4:0):(/elvira|monica|mónica|paula|lucia|lucía|laia|helena|marisol|female|mujer/i.test(v.name)?4:0));return pool.sort((a,b)=>q(b)-q(a))[0]}
+const MALE=/(?:^|[^a-z])male(?:[^a-z]|$)|masculin|hombre|jorge|[aá]lvaro|pablo|diego|enrique|miguel|ra[uú]l|juan|carlos|antonio|pedro|andr[eé]s|jaime|tom[aá]s|\broi\b|brais/i;
+function voicePool(){const vs=speechSynthesis.getVoices(),pre=lang==='gl'?['gl']:['es-es','es'];let pool=vs.filter(v=>pre.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p)));if(!pool.length)pool=vs.filter(v=>v.lang.toLowerCase().startsWith('es'));return pool}
+function hasMale(){return voicePool().some(v=>MALE.test(v.name))}
+function rankVoice(g){const vs=speechSynthesis.getVoices(),sel=localStorage['pz_voice_'+g];if(sel){const v=vs.find(x=>x.name===sel);if(v)return v}
+let pool=voicePool();const m=pool.filter(v=>MALE.test(v.name));if(g==='m'&&m.length)pool=m;else if(g==='f'&&m.length&&m.length<pool.length)pool=pool.filter(v=>!MALE.test(v.name));
+const q=v=>(/natural|neural|online/i.test(v.name)?6:0)+(/premium|enhanced|siri|google/i.test(v.name)?3:0)+(v.lang.toLowerCase().startsWith('es-es')?1:0);return pool.sort((a,b)=>q(b)-q(a))[0]}
 function stopVoice(){vgen++;clearTimeout(vq);if(curAud){curAud.onerror=null;curAud.pause();curAud=null}let busy=false;if('speechSynthesis' in window){busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel()}return busy}
 function tts(txt,g){if(!('speechSynthesis' in window))return;const gen=vgen,parts=(txt.match(/[^.!?:]+[.!?:]*/g)||[txt]).map(x=>x.trim()).filter(Boolean);let i=0,tok=0;
 const nx=()=>{if(gen!==vgen||i>=parts.length)return;speechSynthesis.speak(mk(parts[i++],true))};
 const retry=p=>setTimeout(()=>{if(gen===vgen)speechSynthesis.speak(mk(p,false))},120);
-const mk=(p,useV)=>{const my=++tok,u=new SpeechSynthesisUtterance(p);u.lang=lang==='gl'?'gl-ES':'es-ES';const v=useV&&rankVoice(g);if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.pitch=g==='m'?.9:1.02;let st=false;
+const mk=(p,useV)=>{const my=++tok,u=new SpeechSynthesisUtterance(p);u.lang=lang==='gl'?'gl-ES':'es-ES';const v=useV&&rankVoice(g);if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.pitch=g==='m'?(v&&MALE.test(v.name)?.92:.6):1.02;let st=false;
 u.onstart=()=>{st=true};u.onend=()=>{if(my===tok&&gen===vgen)vq=setTimeout(nx,650)};
 u.onerror=e=>{if(my!==tok||gen!==vgen||e.error==='canceled'||e.error==='interrupted')return;if(useV){speechSynthesis.cancel();retry(p)}else vq=setTimeout(nx,650)};
 if(useV)setTimeout(()=>{if(!st&&my===tok&&gen===vgen){speechSynthesis.cancel();retry(p)}},3500);return u};
@@ -365,9 +370,11 @@ function speak(txt,g,id){const busy=stopVoice(),run=()=>tts(txt,g);
 if(id){const a=new Audio('audio/'+lang+'/'+(g==='m'?'m':'f')+'/'+id+'.mp3'),fb=()=>{if(curAud===a){curAud=null;run()}};a.onerror=fb;curAud=a;a.play().catch(fb);return}
 if(busy){const my=vgen;setTimeout(()=>{if(my===vgen)run()},170)}else run()}
 function vlist(){if(!('speechSynthesis' in window)){$('#vinfo').textContent=t('vnone');return}const pre=lang==='gl'?['gl','es']:['es'],vs=speechSynthesis.getVoices().filter(v=>pre.some(p=>v.lang.toLowerCase().startsWith(p)));
-$('#vsel').innerHTML='<option value="">Auto</option>'+vs.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');$('#vsel').value=localStorage.pz_voice||'';$('#vinfo').textContent=vs.length?'':t('vnone')}
-$('#vsel').onchange=e=>save('pz_voice',e.target.value);
-$('#vtest').onclick=()=>speak(t('vsample'),'f');
+const opt=g=>'<option value="">'+t(g==='m'?'vm':'vf')+': Auto</option>'+vs.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+$('#vself').innerHTML=opt('f');$('#vselm').innerHTML=opt('m');$('#vself').value=localStorage.pz_voice_f||'';$('#vselm').value=localStorage.pz_voice_m||'';
+$('#vinfo').textContent=!vs.length?t('vnone'):(!hasMale()?t('vnomale'):'')}
+$('#vself').onchange=e=>save('pz_voice_f',e.target.value);$('#vselm').onchange=e=>save('pz_voice_m',e.target.value);
+$('#vtest').onclick=()=>speak(t('vsample'),'f');$('#vtestm').onclick=()=>speak(t('vsample'),'m');
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=vlist;
 
 /* generic step runner */
