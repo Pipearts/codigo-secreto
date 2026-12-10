@@ -101,6 +101,11 @@ nav{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008}
 .stat b{display:block;font:300 2rem Fraunces,serif;color:var(--gold)}.stat span{font-size:.8rem;color:var(--mu)}
 .stage.big{font-size:1.3rem;line-height:1.55;margin:14px 0;min-height:8em;text-align:left}
 #gm{border-color:#d6a84f55}
+.liq{transition:box-shadow 1.2s,transform var(--t) ease-in-out}
+.liq .wg{background:linear-gradient(#86f5cd,#0f8f7a);opacity:.93;animation-duration:11s}
+details{border-top:1px solid var(--ln);padding:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--gold)}
+details p{color:var(--mu);margin-top:6px}
 </style>
 </head>
 <body>
@@ -164,8 +169,11 @@ nav{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008}
 
 <section class="view" id="v-keg">
 <h2 data-t="nKeg"></h2><p class="lead" data-t="kegP"></p>
-<div class="card"><div class="stage" id="kstage" data-t="idle"></div><div class="liq" id="liq"><div class="w wb" id="wb"></div><div class="w wr" id="wr"></div><div class="liqt"><b id="klab"></b><small id="krep"></small></div></div>
-<div class="row" style="justify-content:center"><select id="klv"></select><button class="btn" id="kgo" data-t="play"></button><button class="btn stop" id="kstop" data-t="stop" hidden></button></div></div>
+<div class="card" id="kex"></div>
+<div class="card"><div class="stage" id="kstage" data-t="idle"></div><div class="liq" id="liq"><div class="w wb" id="wb"></div><div class="w wg" id="wg"></div><div class="w wr" id="wr"></div><div class="liqt"><b id="klab"></b><small id="krep"></small></div></div>
+<div class="row" style="justify-content:center"><select id="kty"></select><select id="klv"></select></div>
+<p class="lead" id="kdesc" style="text-align:center;margin:8px 0"></p>
+<div class="row" style="justify-content:center"><label class="mod" style="padding:0;border:0"><input type="checkbox" id="kvoice" checked><span data-t="kVoice"></span></label><select id="kvg"><option value="f" data-t="vf"></option><option value="m" data-t="vm"></option></select><button class="btn" id="kgo" data-t="play"></button><button class="btn stop" id="kstop" data-t="stop" hidden></button></div></div>
 <p class="note" data-t="kegNote"></p>
 <div class="row" id="kstats" style="margin-bottom:14px"></div><h3 data-t="log"></h3><div class="card" id="klog"></div>
 </section>
@@ -181,7 +189,8 @@ nav{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008}
 <div class="card" id="gview" hidden><div class="stage" id="gstage"></div><div class="orb" id="gorb"><span id="glab"></span></div></div>
 <p class="note" data-t="grpNote"></p>
 </section>
-<div class="row" style="justify-content:center;margin-top:30px"><button class="btn g" id="exp" data-t="exp"></button></div>
+<div class="card" id="vset" style="margin-top:30px"><h3 style="font-size:1.2rem" data-t="vset"></h3><div class="row" style="margin-top:8px"><select id="vsel"></select><button class="btn g" id="vtest" data-t="vtest"></button></div><p class="lead" id="vinfo" style="margin:8px 0 0"></p></div>
+<div class="row" style="justify-content:center;margin-top:16px"><button class="btn g" id="exp" data-t="exp"></button></div>
 </main>
 
 <nav>
@@ -251,6 +260,28 @@ gl:[
 ["Alterna ritmos lentos con pausas e volve tamén ao resto do corpo. A excitación sobe e baixa, e iso é normal. Quen recibe respira fondo e relaxa o chan pélvico e as nádegas. A erección e a exaculación non son o obxectivo: se chegan, acóllense con calma; se non, a experiencia é igual de válida.",80],
 ["Reduce o ritmo pouco a pouco. Deixa a man quieta sobre o ventre ou o peito e respirade xuntos. Dade o tempo que faga falta.",50],
 ["Coidade o final: auga, unha manta e un rato de silencio. Despois, falade de como foi: que vos gustou, que cambiariades e que vos custou. Grazas por coidarvos.",45]]};
+Object.assign(I.es,{kEx:"Qué es y cómo se practica",kVoice:"Voz guiada",kListen:"Escuchar explicación",rev:"Suelta y alarga",vset:"Voz del dispositivo",vtest:"Probar voz",vsample:"Hola, soy ALFA. Respira hondo y suelta el aire despacio.",vnone:"No hay voces en este idioma en tu dispositivo. Instala una en los ajustes del sistema o usa grabaciones MP3."});
+Object.assign(I.gl,{kEx:"Que é e como se practica",kVoice:"Voz guiada",kListen:"Escoitar explicación",rev:"Solta e alonga",vset:"Voz do dispositivo",vtest:"Probar voz",vsample:"Ola, son ALFA. Respira fondo e solta o aire amodo.",vnone:"Non hai voces neste idioma no teu dispositivo. Instala unha nos axustes do sistema ou usa gravacións MP3."});
+const KT={cl:{es:"Kegel clásico",gl:"Kegel clásico"},qu:{es:"Kegel rápido",gl:"Kegel rápido"},rv:{es:"Kegel inverso",gl:"Kegel inverso"},mx:{es:"Combinado",gl:"Combinado"}};
+const KPR={cl:{ini:[3,3,10],med:[5,5,12],adv:[8,8,15]},qu:{ini:[1,1,15],med:[1,1,25],adv:[1,1,40]},rv:{ini:[4,4,8],med:[6,6,10],adv:[8,8,12]},mx:{ini:[3,3,3,6],med:[5,5,4,8],adv:[8,8,5,10]}};
+const KV={es:{con:"Contrae suavemente",rel:"Suelta y respira",rev:"Suelta y alarga, sin empujar",end:"Muy bien. Sesión completada. Respira y descansa.","i-cl":"Contrae suavemente el suelo pélvico, como si frenaras el chorro de orina, sin apretar glúteos ni abdomen. Mantén y suelta del todo. Respira con calma.","i-qu":"Pulsos rápidos: contrae y suelta con ritmo, un segundo cada vez, sin aguantar la respiración.","i-rv":"Kegel inverso: inspira hondo y deja que el suelo pélvico se suelte y se alargue hacia abajo, sin empujar ni hacer fuerza. Si notas dolor, para.","i-mx":"Combinado: contrae, suelta y después alarga el suelo pélvico, con respiración tranquila. Si notas dolor, para."},
+gl:{con:"Contrae suavemente",rel:"Solta e respira",rev:"Solta e alonga, sen empurrar",end:"Moi ben. Sesión completada. Respira e descansa.","i-cl":"Contrae suavemente o chan pélvico, coma se frases o chorro de ouriña, sen apertar glúteos nin abdome. Mantén e solta de todo. Respira con calma.","i-qu":"Pulsos rápidos: contrae e solta con ritmo, un segundo cada vez, sen aguantar a respiración.","i-rv":"Kegel inverso: inspira fondo e deixa que o chan pélvico se solte e se alongue cara abaixo, sen empurrar nin facer forza. Se notas dor, para.","i-mx":"Combinado: contrae, solta e despois alonga o chan pélvico, con respiración tranquila. Se notas dor, para."}};
+const KE={es:[["Qué es el suelo pélvico","Es el conjunto de músculos que cierra la parte baja de la pelvis, como una hamaca. Sostiene la vejiga y el intestino, participa en el control de la orina, en la erección y en la eyaculación, y responde a la respiración."],
+["Cómo localizarlo","Son los músculos que usarías para frenar el chorro de orina o retener gases. Al contraerlos notarás que se eleva ligeramente la base del pene y los testículos. Puedes comprobarlo una sola vez al orinar, pero no lo entrenes orinando: puede alterar el vaciado de la vejiga."],
+["Kegel clásico","Contraer suavemente y mantener unos segundos, y después relajar el mismo tiempo. Entrena fuerza y resistencia. Respira con normalidad, sin aguantar el aire ni apretar glúteos, abdomen o muslos."],
+["Kegel rápido","Contracciones breves de un segundo seguidas de relajación completa. Entrena la reacción rápida del músculo."],
+["Kegel inverso","Es la relajación activa del suelo pélvico. Al inspirar hondo, el diafragma baja y el suelo pélvico se suelta y se alarga hacia abajo, como cuando se deja salir la orina. No es empujar ni hacer fuerza. Sirve para liberar tensión, que es muy frecuente, y para relajarse antes y durante la intimidad. Si el suelo pélvico está muy tenso, conviene empezar por aquí."],
+["Errores habituales","Contraer glúteos o abdomen, aguantar la respiración, hacer fuerza hacia abajo en el inverso, entrenar con dolor y no relajar del todo entre repeticiones."],
+["Frecuencia y progreso","Una sesión al día de 5 a 10 minutos, de cuatro a cinco días por semana. Sube de nivel cuando completes la sesión sin esfuerzo ni tensión durante una semana."],
+["Cuándo consultar","Si notas dolor pélvico, dificultad o dolor al orinar, escapes de orina o molestias que no ceden, consulta con un profesional sanitario o con un fisioterapeuta de suelo pélvico. Esta app es educativa y no sustituye un diagnóstico."]],
+gl:[["Que é o chan pélvico","É o conxunto de músculos que pecha a parte baixa da pelve, coma unha hamaca. Sostén a vexiga e o intestino, participa no control da ouriña, na erección e na exaculación, e responde á respiración."],
+["Como localizalo","Son os músculos que usarías para frear o chorro de ouriña ou reter gases. Ao contraelos notarás que se eleva lixeiramente a base do pene e os testículos. Podes comprobalo unha soa vez ao ouriñar, pero non o adestres ouriñando: pode alterar o baleirado da vexiga."],
+["Kegel clásico","Contraer suavemente e manter uns segundos, e despois relaxar o mesmo tempo. Adestra forza e resistencia. Respira con normalidade, sen aguantar o aire nin apertar glúteos, abdome ou coxas."],
+["Kegel rápido","Contraccións breves dun segundo seguidas de relaxación completa. Adestra a reacción rápida do músculo."],
+["Kegel inverso","É a relaxación activa do chan pélvico. Ao inspirar fondo, o diafragma baixa e o chan pélvico solta e alóngase cara abaixo, como cando se deixa saír a ouriña. Non é empurrar nin facer forza. Serve para liberar tensión, que é moi frecuente, e para relaxarse antes e durante a intimidade. Se o chan pélvico está moi tenso, convén comezar por aquí."],
+["Erros habituais","Contraer glúteos ou abdome, aguantar a respiración, facer forza cara abaixo no inverso, adestrar con dor e non relaxar de todo entre repeticións."],
+["Frecuencia e progreso","Unha sesión ao día de 5 a 10 minutos, de catro a cinco días por semana. Sobe de nivel cando completes a sesión sen esforzo nin tensión durante unha semana."],
+["Cando consultar","Se notas dor pélvica, dificultade ou dor ao ouriñar, escapes de ouriña ou molestias que non ceden, consulta cun profesional sanitario ou cun fisioterapeuta de chan pélvico. Esta app é educativa e non substitúe un diagnóstico."]]};
 const MODS={es:["Introducción al tantra y sus tradiciones","Anatomía masculina integral","Anatomía del lingam: glande, prepucio, frenillo, cuerpos cavernosos, cuerpo esponjoso y raíz","Fisiología sexual masculina","Los siete chakras y su interpretación tradicional","Respiración consciente y diafragmática","Meditación y conciencia corporal","Suelo pélvico y ejercicios Kegel","Relajación muscular y control de tensiones","Masaje corporal integral","Masaje de espalda, piernas, pies, abdomen y glúteos","Introducción al masaje del lingam","Masaje tántrico genital: anatomía, sensibilidad, higiene, lubricación y comunicación","Meditación tántrica compartida","Prácticas para parejas y grupos de adultos","Integración de una sesión completa"],
 gl:["Introdución ao tantra e as súas tradicións","Anatomía masculina integral","Anatomía do lingam: glande, prepucio, freo, corpos cavernosos, corpo esponxoso e raíz","Fisioloxía sexual masculina","Os sete chakras e a súa interpretación tradicional","Respiración consciente e diafragmática","Meditación e conciencia corporal","Chan pélvico e exercicios Kegel","Relaxación muscular e control das tensións","Masaxe corporal integral","Masaxe de costas, pernas, pés, abdome e glúteos","Introdución á masaxe do lingam","Masaxe tántrica xenital: anatomía, sensibilidade, hixiene, lubricación e comunicación","Meditación tántrica compartida","Prácticas para parellas e grupos de adultos","Integración dunha sesión completa"]};
 
@@ -317,12 +348,27 @@ function stopSound(){playing=false;nodes.forEach(n=>{try{n.stop()}catch(e){}});n
 $('#vol').oninput=e=>{const v=+e.target.value;if(master)master.gain.value=v;files.forEach(a=>a.volume=v)};
 
 /* voice */
-let curAud=null,vq=0;
-function rankVoice(g){const vs=speechSynthesis.getVoices(),pre=lang==='gl'?['gl']:['es-es','es'];let pool=vs.filter(v=>pre.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p)));if(!pool.length)pool=vs.filter(v=>v.lang.toLowerCase().startsWith('es'));
+let curAud=null,vq=0,vgen=0;
+function rankVoice(g){const vs=speechSynthesis.getVoices(),sel=localStorage.pz_voice;if(sel){const v=vs.find(x=>x.name===sel);if(v)return v}
+const pre=lang==='gl'?['gl']:['es-es','es'];let pool=vs.filter(v=>pre.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p)));if(!pool.length)pool=vs.filter(v=>v.lang.toLowerCase().startsWith('es'));
 const q=v=>(/natural|neural|online/i.test(v.name)?6:0)+(/premium|enhanced|siri|google/i.test(v.name)?3:0)+(v.lang.toLowerCase().startsWith('es-es')?1:0)+(g==='m'?(/jorge|alvaro|álvaro|pablo|diego|enrique|miguel|male|hombre/i.test(v.name)?4:0):(/elvira|monica|mónica|paula|lucia|lucía|laia|helena|marisol|female|mujer/i.test(v.name)?4:0));return pool.sort((a,b)=>q(b)-q(a))[0]}
-function stopVoice(){clearTimeout(vq);if(curAud){curAud.onerror=null;curAud.pause();curAud=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
-function tts(txt,g){if(!('speechSynthesis' in window))return;const parts=txt.match(/[^.!?:]+[.!?:]*/g)||[txt];let i=0;const nx=()=>{if(i>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=lang==='gl'?'gl-ES':'es-ES';const v=rankVoice(g);if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.pitch=g==='m'?.9:1.02;u.onend=()=>{vq=setTimeout(nx,650)};speechSynthesis.speak(u)};nx()}
-function speak(txt,g,id){stopVoice();if(id){const a=new Audio('audio/'+lang+'/'+(g==='m'?'m':'f')+'/'+id+'.mp3');a.onerror=()=>{if(curAud===a){curAud=null;tts(txt,g)}};curAud=a;a.play().catch(()=>{});return}tts(txt,g)}
+function stopVoice(){vgen++;clearTimeout(vq);if(curAud){curAud.onerror=null;curAud.pause();curAud=null}let busy=false;if('speechSynthesis' in window){busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel()}return busy}
+function tts(txt,g){if(!('speechSynthesis' in window))return;const gen=vgen,parts=(txt.match(/[^.!?:]+[.!?:]*/g)||[txt]).map(x=>x.trim()).filter(Boolean);let i=0,tok=0;
+const nx=()=>{if(gen!==vgen||i>=parts.length)return;speechSynthesis.speak(mk(parts[i++],true))};
+const retry=p=>setTimeout(()=>{if(gen===vgen)speechSynthesis.speak(mk(p,false))},120);
+const mk=(p,useV)=>{const my=++tok,u=new SpeechSynthesisUtterance(p);u.lang=lang==='gl'?'gl-ES':'es-ES';const v=useV&&rankVoice(g);if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.pitch=g==='m'?.9:1.02;let st=false;
+u.onstart=()=>{st=true};u.onend=()=>{if(my===tok&&gen===vgen)vq=setTimeout(nx,650)};
+u.onerror=e=>{if(my!==tok||gen!==vgen||e.error==='canceled'||e.error==='interrupted')return;if(useV){speechSynthesis.cancel();retry(p)}else vq=setTimeout(nx,650)};
+if(useV)setTimeout(()=>{if(!st&&my===tok&&gen===vgen){speechSynthesis.cancel();retry(p)}},3500);return u};
+nx()}
+function speak(txt,g,id){const busy=stopVoice(),run=()=>tts(txt,g);
+if(id){const a=new Audio('audio/'+lang+'/'+(g==='m'?'m':'f')+'/'+id+'.mp3'),fb=()=>{if(curAud===a){curAud=null;run()}};a.onerror=fb;curAud=a;a.play().catch(fb);return}
+if(busy){const my=vgen;setTimeout(()=>{if(my===vgen)run()},170)}else run()}
+function vlist(){if(!('speechSynthesis' in window)){$('#vinfo').textContent=t('vnone');return}const pre=lang==='gl'?['gl','es']:['es'],vs=speechSynthesis.getVoices().filter(v=>pre.some(p=>v.lang.toLowerCase().startsWith(p)));
+$('#vsel').innerHTML='<option value="">Auto</option>'+vs.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');$('#vsel').value=localStorage.pz_voice||'';$('#vinfo').textContent=vs.length?'':t('vnone')}
+$('#vsel').onchange=e=>save('pz_voice',e.target.value);
+$('#vtest').onclick=()=>speak(t('vsample'),'f');
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=vlist;
 
 /* generic step runner */
 function runner(steps,show,end,voice){let i=0,tm,stopped=false;const self={stop(){stopped=true;clearTimeout(tm);stopVoice();end(false)},go(){next()}};const next=()=>{clearTimeout(tm);if(stopped)return;if(i>=steps.length){stopVoice();end(true);return}const s=steps[i++];show(s,i,steps.length);if(voice&&s.say)speak(s.say,voice,s.id);if(s.gate)return;tm=setTimeout(next,s.d*1000)};next();return self}
@@ -357,14 +403,28 @@ med=runner(steps,s=>{$('#mstage').textContent=s.say},ok=>{stopSound();$('#mplay'
 $('#mstop').onclick=()=>med&&med.stop();
 
 /* kegel */
-let ksess=null,ktk;
+let ksess=null,ktk,kxr=null;
+const KP={con:{r:'-40%',b:'125%',g:'125%',sc:.93,c:'#ff3b4e99'},rel:{r:'125%',b:'50%',g:'125%',sc:1,c:'#3b9bff99'},rev:{r:'125%',b:'125%',g:'30%',sc:1.09,c:'#2fe0b199'}};
 function klog(){const l=JSON.parse(localStorage.pz_kegel||'[]'),days=[...new Set(l.map(x=>x.d))];
 $('#kstats').innerHTML=`<div class="stat"><b>${l.length}</b><span>${t('sess')}</span></div><div class="stat"><b>${l.reduce((a,x)=>a+x.n,0)}</b><span>${t('reps')}</span></div><div class="stat"><b>${days.length}</b><span>${t('days')}</span></div>`;
-$('#klog').innerHTML=l.length?l.slice(-6).reverse().map(x=>`<div class="mod"><span>${x.d} · ${L(KN[x.l])} · ${x.n} ${t('reps')}</span></div>`).join(''):t('noLog')}
-function liq(k,sec){const g=$('#liq');g.style.setProperty('--t',sec+'s');if(k==='con'){$('#wr').style.top='-40%';$('#wb').style.top='125%';g.style.setProperty('--g','#ff3b4e99')}else{$('#wr').style.top='125%';$('#wb').style.top='50%';g.style.setProperty('--g','#3b9bff99')}}
-$('#kgo').onclick=()=>{audio();const lv=$('#klv').value,c=KL[lv],steps=[{k:'prep',d:3}];for(let i=1;i<=c.n;i++)steps.push({k:'con',d:c.c,i,f:660},{k:'rel',d:c.r,i,f:392});
+$('#klog').innerHTML=l.length?l.slice(-6).reverse().map(x=>`<div class="mod"><span>${x.d} · ${L(KT[x.ty||'cl'])} · ${L(KN[x.l])} · ${x.n} ${t('reps')}</span></div>`).join(''):t('noLog')}
+function liq(k,sec){const g=$('#liq'),p=KP[k]||KP.rel;g.style.setProperty('--t',sec+'s');$('#wr').style.top=p.r;$('#wb').style.top=p.b;$('#wg').style.top=p.g;g.style.transform='scale('+p.sc+')';g.style.setProperty('--g',p.c)}
+function kreps(ty,lv){return KPR[ty][lv][ty==='mx'?3:2]}
+function ksteps(ty,lv,vo){const p=KPR[ty][lv],n=kreps(ty,lv),st=[{k:'prep',d:vo?16:4,say:vo?L(KV)['i-'+ty]:'',id:'kg-i-'+ty}];
+for(let i=1;i<=n;i++){if(ty==='cl'||ty==='qu')st.push({k:'con',d:p[0],i,f:660},{k:'rel',d:p[1],i,f:392});else if(ty==='rv')st.push({k:'rev',d:p[0],i,f:330},{k:'rel',d:p[1],i,f:392});else st.push({k:'con',d:p[0],i,f:660},{k:'rel',d:p[2],i,f:392},{k:'rev',d:p[1],i,f:330},{k:'rel',d:p[2],i,f:392})}
+if(vo&&ty!=='qu')st.forEach(s=>{if(s.i&&(s.i<=2||s.k!=='rel')){s.say=L(KV)[s.k];s.id='kg-'+s.k}});return st}
+function kdesc(){const ty=$('#kty').value,lv=$('#klv').value;if(!ty||!lv)return;const sec=ksteps(ty,lv,false).reduce((a,s)=>a+s.d,0);$('#kdesc').textContent=kreps(ty,lv)+' '+t('reps')+' · ~'+Math.max(1,Math.round(sec/60))+' min'}
+function kinit(){const v=$('#kty').value;$('#kty').innerHTML=Object.keys(KT).map(k=>`<option value="${k}">${L(KT[k])}</option>`).join('');if(v)$('#kty').value=v;
+$('#kex').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="font-size:1.3rem">${t('kEx')}</h3><button class="btn g" id="kxplay">${kxr?t('stop'):t('kListen')}</button></div>`+L(KE).map((x,i)=>`<details ${i===0?'open':''}><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+$('#kxplay').onclick=kxToggle;kdesc()}
+$('#kty').onchange=kdesc;$('#klv').onchange=kdesc;
+function kxToggle(){if(kxr){kxr.stop();return}audio();const items=L(KE).map((x,i)=>({say:x[0]+'. '+x[1],id:'kx-'+i,d:Math.max(8,(x[0].length+x[1].length)/9)}));$('#kxplay').textContent=t('stop');
+kxr=runner(items,(s,i)=>{$$('#kex details').forEach((e,j)=>e.open=j===i-1)},ok=>{kxr=null;$('#kxplay').textContent=t('kListen')},$('#kvg').value)}
+$('#kgo').onclick=()=>{audio();const ty=$('#kty').value,lv=$('#klv').value,vo=$('#kvoice').checked,n=kreps(ty,lv),st=ksteps(ty,lv,vo);
 $('#kgo').hidden=true;$('#kstop').hidden=false;
-ksess=runner(steps,s=>{clearInterval(ktk);let r=s.d;$('#kstage').textContent=t(s.k);$('#klab').textContent=r;$('#krep').textContent=s.i?s.i+' / '+c.n:'';liq(s.k==='con'?'con':'rel',s.k==='prep'?2:s.d);if(s.f){beep(s.f);if(navigator.vibrate)navigator.vibrate(s.k==='con'?60:25)}ktk=setInterval(()=>{r--;if(r>0)$('#klab').textContent=r},1000)},ok=>{clearInterval(ktk);$('#kgo').hidden=false;$('#kstop').hidden=true;$('#klab').textContent='';$('#krep').textContent='';liq('rel',1.5);$('#kstage').textContent=ok?t('done'):t('idle');if(ok){const l=JSON.parse(localStorage.pz_kegel||'[]');l.push({d:new Date().toLocaleDateString(lang==='gl'?'gl-ES':'es-ES'),l:lv,n:c.n});save('pz_kegel',JSON.stringify(l))}klog();ksess=null})};
+ksess=runner(st,s=>{clearInterval(ktk);let r=s.d;$('#kstage').textContent=t(s.k);$('#klab').textContent=r;$('#krep').textContent=s.i?s.i+' / '+n:'';liq(s.k,s.k==='prep'?2:s.d);if(s.f){beep(s.f);if(navigator.vibrate)navigator.vibrate(s.k==='con'?60:25)}ktk=setInterval(()=>{r--;if(r>0)$('#klab').textContent=r},1000)},
+ok=>{clearInterval(ktk);$('#kgo').hidden=false;$('#kstop').hidden=true;$('#klab').textContent='';$('#krep').textContent='';liq('rel',1.5);$('#kstage').textContent=ok?t('done'):t('idle');
+if(ok){const l=JSON.parse(localStorage.pz_kegel||'[]');l.push({d:new Date().toLocaleDateString(lang==='gl'?'gl-ES':'es-ES'),ty,l:lv,n});save('pz_kegel',JSON.stringify(l));if(vo)speak(L(KV).end,$('#kvg').value,'kg-end')}klog();ksess=null},vo?$('#kvg').value:null)};
 $('#kstop').onclick=()=>ksess&&ksess.stop();
 
 /* group */
@@ -384,7 +444,7 @@ gms=runner(st,(s,i,n)=>{$('#gmst').textContent=s.say;$('#gmbar').style.width=i/n
 $('#gmyes').onclick=()=>{$('#gmgate').hidden=true;gms&&gms.go()};
 $('#gmno').onclick=()=>gms&&gms.stop();
 $('#gmstop').onclick=()=>gms&&gms.stop();
-$('#exp').onclick=()=>{const o={};['es','gl'].forEach(l=>{o[l]={};['a','b','c','s','z'].forEach(k=>o[l]['med-'+k]=SC[l][k]);MEDS.forEach(m=>o[l]['med-'+m[0]]=m[2][l]);GM[l].forEach((x,i)=>o[l]['gm-'+i]=x[0])});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='guiones.json';a.click()};
+$('#exp').onclick=()=>{const o={};['es','gl'].forEach(l=>{o[l]={};['a','b','c','s','z'].forEach(k=>o[l]['med-'+k]=SC[l][k]);MEDS.forEach(m=>o[l]['med-'+m[0]]=m[2][l]);GM[l].forEach((x,i)=>o[l]['gm-'+i]=x[0]);Object.entries(KV[l]).forEach(([k,v])=>o[l]['kg-'+k]=v);KE[l].forEach((x,i)=>o[l]['kx-'+i]=x[0]+'. '+x[1])});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='guiones.json';a.click()};
 
 /* render */
 function render(){document.documentElement.lang=lang;$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
@@ -395,7 +455,7 @@ $('#masL').innerHTML=L(MAS).map((s,i)=>`<div class="card"><h3 style="font-size:1
 const ms=$('#msel'),mv=ms.value;ms.innerHTML=MEDS.map(m=>`<option value="${m[0]}">${L(m[1])}</option>`).join('');if(mv)ms.value=mv;
 const kv=$('#klv').value;$('#klv').innerHTML=Object.keys(KL).map(k=>`<option value="${k}">${L(KN[k])}</option>`).join('');if(kv)$('#klv').value=kv;
 const gv=$('#gp').value;$('#gp').innerHTML=GP.map(g=>`<option value="${g[0]}">${L(g[1])}</option>`).join('');if(gv)$('#gp').value=gv;
-$('#chat').innerHTML='';say(t('fi'),'a');chips();klog();gcons();
+$('#chat').innerHTML='';say(t('fi'),'a');chips();klog();gcons();kinit();vlist();
 if(!bsess)$('#breath').textContent=t('breath')}
 render();go('home');
 if(!localStorage.pz_adult)$('#gate').classList.add('on');
