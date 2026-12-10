@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRESENZA</title>
+<meta name="theme-color" content="#140c18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140c18;--s:#1e1424;--s2:#2a1d33;--tx:#f0e8de;--mu:#a99bb0;--gold:#d6a84f;--vi:#8a67d1;--earth:#9a6542;--ln:#3a2a45}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 80% -10%,#3a2160 0,transparent 60%),var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.1}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:#140c18e6;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--ln)}
+.logo{font-family:Fraunces,serif;font-size:1.25rem;letter-spacing:.18em}
+.lang{display:flex;border:1px solid var(--ln);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;padding:6px 14px;color:var(--mu)}
+.lang button.on{background:var(--gold);color:#140c18;font-weight:600}
+main{max-width:980px;margin:auto;padding:24px 20px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;gap:24px;align-items:center;padding:20px 0 36px}
+@media(min-width:760px){.hero{grid-template-columns:1.2fr 1fr}}
+.hero h1{font-size:clamp(3rem,11vw,6.5rem);letter-spacing:.04em}
+.hero p{color:var(--mu);max-width:44ch;margin-top:14px}
+.motto{color:var(--gold);margin-top:18px;letter-spacing:.06em}
+.lotus{width:min(300px,70vw);margin:auto;animation:br 10s ease-in-out infinite}
+.lotus g{transform-origin:100px 100px}
+@keyframes br{50%{transform:scale(1.07)}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(6,1fr)}.grid .t:nth-child(-n+2){grid-column:span 3}.grid .t:nth-child(n+3){grid-column:span 2}}
+.t{background:linear-gradient(160deg,var(--s2),var(--s));border:1px solid var(--ln);border-radius:20px;padding:20px;text-align:left;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s,border-color .2s}
+.t:hover{transform:translateY(-3px);border-color:var(--gold)}
+.t b{font-family:Fraunces,serif;font-weight:600;font-size:1.25rem}
+.t span{color:var(--mu);font-size:.9rem}
+.t i{font-style:normal;font-size:1.6rem;margin-bottom:auto}
+h2{font-size:2.2rem;margin:6px 0 8px}
+.lead{color:var(--mu);margin-bottom:20px;max-width:60ch}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--gold);color:#140c18;border:0;border-radius:99px;padding:11px 24px;font-weight:600}
+.btn.g{background:none;border:1px solid var(--gold);color:var(--gold)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.stop{background:#b5473f;color:#fff}
+select,input[type=number]{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px}
+.mod{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln)}
+.mod:last-child{border:0}
+.mod input{accent-color:var(--gold);width:20px;height:20px;margin-top:3px}
+.mod.done label{color:var(--mu);text-decoration:line-through}
+.bar{height:6px;background:var(--s2);border-radius:9px;overflow:hidden;margin:8px 0 18px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--vi),var(--gold));width:0;transition:width .4s}
+.orb{width:200px;height:200px;border-radius:50%;margin:20px auto;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#8a67d155,#d6a84f22 70%);border:1px solid var(--vi);transition:transform 4s ease-in-out;padding:10px}
+.stage{font-size:1.15rem;min-height:3.4em;text-align:center;font-family:Fraunces,serif}
+.gl dt{color:var(--gold);font-weight:600;margin-top:10px}.gl dd{color:var(--mu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--s2);border:1px solid var(--ln);border-radius:99px;padding:6px 14px}
+.chip:hover{border-color:var(--gold)}
+#chat{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{padding:10px 14px;border-radius:14px;max-width:85%}.m.a{background:var(--s2)}.m.u{background:var(--vi);align-self:flex-end}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#140c18f2;backdrop-filter:blur(10px);border-top:1px solid var(--ln);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+nav button{background:none;border:0;color:var(--mu);font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px}
+nav button i{font-style:normal;font-size:1.25rem}
+nav button.on{color:var(--gold)}
+.note{border-left:3px solid var(--earth);padding:8px 14px;color:var(--mu);font-size:.92rem;margin:14px 0}
+#gate{position:fixed;inset:0;background:#0c0710f5;z-index:20;display:none;place-items:center;padding:24px}
+#gate.on{display:grid}
+#gate .card{max-width:460px}
+.vol{display:flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true"><div class="card">
+<h2 data-t="gateT"></h2><p class="lead" data-t="gateP"></p>
+<div class="row"><button class="btn" id="gok" data-t="gateY"></button><a class="btn g" href="https://www.google.com" data-t="gateN" style="text-decoration:none"></a></div></div></div>
+
+<header><div class="logo">PRESENZA</div>
+<div class="lang" role="group" aria-label="Idioma / Idioma"><button data-l="es">ES</button><button data-l="gl">GL</button></div></header>
+
+<main>
+<section class="view on" id="v-home">
+<div class="hero"><div>
+<h1>PRESENZA</h1><p data-t="sub"></p><p class="motto" data-t="motto"></p>
+<div class="row" style="margin-top:22px"><button class="btn" data-go="med" data-t="start"></button><button class="btn g" data-go="acad" data-t="learn"></button></div></div>
+<svg class="lotus" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#d6a84f" stroke-width="1.2">
+<ellipse cx="100" cy="62" rx="22" ry="48" opacity=".9"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(40 100 100)" opacity=".7" stroke="#8a67d1"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(-40 100 100)" opacity=".7" stroke="#8a67d1"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(80 100 100)" opacity=".45"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(-80 100 100)" opacity=".45"/><circle cx="100" cy="100" r="9" fill="#d6a84f" stroke="none"/></g></svg></div>
+<div class="grid">
+<button class="t" data-go="acad"><i>📖</i><b data-t="nAcad"></b><span data-t="dAcad"></span></button>
+<button class="t" data-go="med"><i>🪷</i><b data-t="nMed"></b><span data-t="dMed"></span></button>
+<button class="t" data-go="mas"><i>🤲</i><b data-t="nMas"></b><span data-t="dMas"></span></button>
+<button class="t" data-go="keg"><i>⏱️</i><b data-t="nKeg"></b><span data-t="dKeg"></span></button>
+<button class="t" data-go="grp"><i>👥</i><b data-t="nGrp"></b><span data-t="dGrp"></span></button></div>
+</section>
+
+<section class="view" id="v-acad">
+<h2 data-t="nAcad"></h2><p class="lead" data-t="acadP"></p>
+<div class="bar"><div id="pbar"></div></div><p id="ptxt" class="lead"></p>
+<div class="card" id="mods"></div>
+<h3 style="margin:22px 0 6px" data-t="glT"></h3><dl class="card gl" id="gloss"></dl>
+<h3 style="margin:22px 0 6px">ALFA</h3>
+<div class="card"><div id="chat"></div><div class="chips" id="chips"></div>
+<div class="row"><input id="q" style="flex:1;min-width:160px;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px" data-ph="ask"><button class="btn" id="send" data-t="send"></button></div></div>
+</section>
+
+<section class="view" id="v-med">
+<h2 data-t="nMed"></h2><p class="lead" data-t="medP"></p>
+<div class="card"><div class="stage" id="mstage" data-t="idle"></div>
+<div class="orb" id="orb"><span id="olab"></span></div>
+<div class="row" style="justify-content:center"><button class="btn g" id="breath" data-t="breath"></button></div></div>
+<div class="card"><div class="row">
+<label><span data-t="med"></span> <select id="msel"></select></label>
+<label><span data-t="dur"></span> <select id="mdur"><option>5</option><option selected>10</option><option>15</option><option>20</option></select> min</label>
+<label><span data-t="voice"></span> <select id="mvoice"><option value="f" data-t="vf"></option><option value="m" data-t="vm"></option></select></label></div>
+<div class="row" style="margin-top:12px"><label><span data-t="snd"></span> <select id="msnd"><option value="pad" data-t="sPad"></option><option value="bowl" data-t="sBowl"></option><option value="none" data-t="sNone"></option></select></label>
+<label class="vol">🔈<input type="range" id="vol" min="0" max="1" step=".05" value=".4"></label></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="mplay" data-t="play"></button><button class="btn stop" id="mstop" data-t="stop" hidden></button></div></div>
+<p class="note" data-t="musicNote"></p>
+</section>
+
+<section class="view" id="v-mas">
+<h2 data-t="nMas"></h2><p class="lead" data-t="masP"></p>
+<div id="masL"></div>
+<p class="note" data-t="masNote"></p>
+</section>
+
+<section class="view" id="v-keg">
+<h2 data-t="nKeg"></h2><p class="lead" data-t="kegP"></p>
+<div class="card"><div class="stage" id="kstage" data-t="idle"></div><div class="orb" id="korb"><span id="klab"></span></div>
+<div class="row" style="justify-content:center"><select id="klv"></select><button class="btn" id="kgo" data-t="play"></button><button class="btn stop" id="kstop" data-t="stop" hidden></button></div></div>
+<p class="note" data-t="kegNote"></p>
+<h3 data-t="log"></h3><div class="card" id="klog"></div>
+</section>
+
+<section class="view" id="v-grp">
+<h2 data-t="nGrp"></h2><p class="lead" data-t="grpP"></p>
+<div class="card"><div class="row">
+<label><span data-t="ppl"></span> <input type="number" id="gn" min="2" max="12" value="2" style="width:72px"></label>
+<label><span data-t="prac"></span> <select id="gp"></select></label></div>
+<h3 style="margin:16px 0 4px;font-size:1.2rem" data-t="consT"></h3><p class="lead" style="margin-bottom:8px" data-t="consP"></p>
+<div id="gc"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="ggo" data-t="play" disabled></button><button class="btn stop" id="gstop" data-t="stop" hidden></button></div></div>
+<div class="card" id="gview" hidden><div class="stage" id="gstage"></div><div class="orb" id="gorb"><span id="glab"></span></div></div>
+<p class="note" data-t="grpNote"></p>
+</section>
+</main>
+
+<nav>
+<button data-go="home"><i>🏠</i><span data-t="nHome"></span></button>
+<button data-go="acad"><i>📖</i><span data-t="nAcad"></span></button>
+<button data-go="med"><i>🪷</i><span data-t="nMed"></span></button>
+<button data-go="mas"><i>🤲</i><span data-t="nMas"></span></button>
+<button data-go="keg"><i>⏱️</i><span data-t="nKeg"></span></button>
+<button data-go="grp"><i>👥</i><span data-t="nGrp"></span></button>
+</nav>
+
+<script>
+const I={es:{
+sub:"Escuela de conciencia corporal masculina: aprende anatomía, respiración, meditación y masaje con respeto, consentimiento y calma.",motto:"Conocer. Respirar. Sentir. Conectar.",start:"Empezar a meditar",learn:"Ir a la academia",
+nHome:"Inicio",nAcad:"Academia",dAcad:"Cursos y anatomía",nMed:"Meditación",dMed:"Chakras y voz guiada",nMas:"Masajes",dMas:"Técnicas paso a paso",nKeg:"Kegel",dKeg:"Suelo pélvico",nGrp:"Grupo",dGrp:"Sesiones compartidas guiadas por ALFA",
+acadP:"Dieciséis módulos progresivos. Marca cada uno al terminarlo.",glT:"Glosario anatómico",send:"Enviar",ask:"Pregunta a ALFA…",
+medP:"Elige una meditación, la voz y el sonido. Respira con el círculo cuando quieras.",idle:"Listo cuando tú lo estés.",breath:"Respiración guiada",med:"Meditación",dur:"Duración",voice:"Voz",vf:"Femenina",vm:"Masculina",snd:"Sonido",sPad:"Ambiente",sBowl:"Cuenco",sNone:"Silencio",play:"Comenzar",stop:"Detener",
+musicNote:"Los sonidos se generan en el navegador: no usan música con derechos de autor. La voz usa el sintetizador de tu dispositivo.",
+masP:"Aprende por fases: prepara el espacio, comunica, empieza por el cuerpo y avanza solo con acuerdo claro.",masNote:"Contenido educativo y no explícito. Ante dolor, lesión o dudas médicas, consulta con un profesional sanitario.",
+kegP:"Localiza el suelo pélvico y entrénalo con ciclos de contracción y relajación.",kegNote:"No mantengas el suelo pélvico contraído de forma permanente. Si notas tensión o dolor, prioriza la relajación y consulta a un profesional.",log:"Tu registro",noLog:"Aún no hay sesiones.",sess:"series",
+grpP:"Sesión compartida entre adultos. ALFA marca cada fase y nadie está obligado a nada.",ppl:"Personas",prac:"Práctica",consT:"Consentimiento individual",consP:"Cada persona confirma que participa libremente. Puede parar o retirarse en cualquier momento.",consL:"Persona",consC:"Participo de forma libre e informada y puedo parar cuando quiera.",
+grpNote:"Si una sola persona quiere parar, se para. El contacto físico solo se plantea con consentimiento claro de ambas partes, renovado en cada pausa.",
+gateT:"Solo para adultos",gateP:"PRESENZA es una app educativa de bienestar corporal para mayores de 18 años. Al continuar confirmas que lo eres y que usarás su contenido con respeto y consentimiento.",gateY:"Soy mayor de 18",gateN:"Salir",
+inh:"Inspira",hold:"Sostén",exh:"Espira",con:"Contrae",rel:"Relaja",done:"Sesión completada. Gracias.",
+fi:"Hola, soy ALFA. Te acompaño en el aprendizaje. Pregúntame o elige un tema.",next:"Siguiente lección",nextT:"Te recomiendo continuar con: ",allDone:"Has completado todos los módulos. Repite la sesión integrada cuando quieras.",unk:"No tengo una respuesta exacta. Prueba con anatomía, seguridad, Kegel, consentimiento o siguiente lección."},
+gl:{
+sub:"Escola de conciencia corporal masculina: aprende anatomía, respiración, meditación e masaxe con respecto, consentimento e calma.",motto:"Coñecer. Respirar. Sentir. Conectar.",start:"Comezar a meditar",learn:"Ir á academia",
+nHome:"Inicio",nAcad:"Academia",dAcad:"Cursos e anatomía",nMed:"Meditación",dMed:"Chakras e voz guiada",nMas:"Masaxes",dMas:"Técnicas paso a paso",nKeg:"Kegel",dKeg:"Chan pélvico",nGrp:"Grupo",dGrp:"Sesións compartidas guiadas por ALFA",
+acadP:"Dezaseis módulos progresivos. Marca cada un ao rematalo.",glT:"Glosario anatómico",send:"Enviar",ask:"Pregunta a ALFA…",
+medP:"Escolle unha meditación, a voz e o son. Respira co círculo cando queiras.",idle:"Listo cando ti o esteas.",breath:"Respiración guiada",med:"Meditación",dur:"Duración",voice:"Voz",vf:"Feminina",vm:"Masculina",snd:"Son",sPad:"Ambiente",sBowl:"Cunca",sNone:"Silencio",play:"Comezar",stop:"Deter",
+musicNote:"Os sons xéranse no navegador: non usan música con dereitos de autor. A voz usa o sintetizador do teu dispositivo.",
+masP:"Aprende por fases: prepara o espazo, comunica, comeza polo corpo e avanza só con acordo claro.",masNote:"Contido educativo e non explícito. Ante dor, lesión ou dúbidas médicas, consulta cun profesional sanitario.",
+kegP:"Localiza o chan pélvico e adéstrao con ciclos de contracción e relaxación.",kegNote:"Non manteñas o chan pélvico contraído de forma permanente. Se notas tensión ou dor, prioriza a relaxación e consulta cun profesional.",log:"O teu rexistro",noLog:"Aínda non hai sesións.",sess:"series",
+grpP:"Sesión compartida entre adultos. ALFA marca cada fase e ninguén está obrigado a nada.",ppl:"Persoas",prac:"Práctica",consT:"Consentimento individual",consP:"Cada persoa confirma que participa libremente. Pode parar ou retirarse en calquera momento.",consL:"Persoa",consC:"Participo de forma libre e informada e podo parar cando queira.",
+grpNote:"Se unha soa persoa quere parar, párase. O contacto físico só se plantexa con consentimento claro de ambas partes, renovado en cada pausa.",
+gateT:"Só para adultos",gateP:"PRESENZA é unha app educativa de benestar corporal para maiores de 18 anos. Ao continuar confirmas que o es e que usarás o seu contido con respecto e consentimento.",gateY:"Son maior de 18",gateN:"Saír",
+inh:"Inspira",hold:"Sostén",exh:"Espira",con:"Contrae",rel:"Relaxa",done:"Sesión completada. Grazas.",
+fi:"Ola, son ALFA. Acompáñote na aprendizaxe. Pregúntame ou escolle un tema.",next:"Seguinte lección",nextT:"Recomendo continuar con: ",allDone:"Completaches todos os módulos. Repite a sesión integrada cando queiras.",unk:"Non teño unha resposta exacta. Proba con anatomía, seguridade, Kegel, consentimento ou seguinte lección."}};
+
+const MODS={es:["Introducción al tantra y sus tradiciones","Anatomía masculina integral","Anatomía del lingam: glande, prepucio, frenillo, cuerpos cavernosos, cuerpo esponjoso y raíz","Fisiología sexual masculina","Los siete chakras y su interpretación tradicional","Respiración consciente y diafragmática","Meditación y conciencia corporal","Suelo pélvico y ejercicios Kegel","Relajación muscular y control de tensiones","Masaje corporal integral","Masaje de espalda, piernas, pies, abdomen y glúteos","Introducción al masaje del lingam","Masaje tántrico genital: anatomía, sensibilidad, higiene, lubricación y comunicación","Meditación tántrica compartida","Prácticas para parejas y grupos de adultos","Integración de una sesión completa"],
+gl:["Introdución ao tantra e as súas tradicións","Anatomía masculina integral","Anatomía do lingam: glande, prepucio, freo, corpos cavernosos, corpo esponxoso e raíz","Fisioloxía sexual masculina","Os sete chakras e a súa interpretación tradicional","Respiración consciente e diafragmática","Meditación e conciencia corporal","Chan pélvico e exercicios Kegel","Relaxación muscular e control das tensións","Masaxe corporal integral","Masaxe de costas, pernas, pés, abdome e glúteos","Introdución á masaxe do lingam","Masaxe tántrica xenital: anatomía, sensibilidade, hixiene, lubricación e comunicación","Meditación tántrica compartida","Prácticas para parellas e grupos de adultos","Integración dunha sesión completa"]};
+
+const GL={es:[["Glande","Extremo del pene, rico en terminaciones nerviosas."],["Prepucio","Pliegue de piel que recubre el glande."],["Frenillo","Pequeño pliegue que une el glande con el prepucio; muy sensible."],["Cuerpos cavernosos","Dos columnas de tejido eréctil que se llenan de sangre en la erección."],["Cuerpo esponjoso","Tejido eréctil que rodea la uretra y forma el glande."],["Raíz","Parte interna anclada a la pelvis, vinculada al suelo pélvico."]],
+gl:[["Glande","Extremo do pene, rico en terminacións nerviosas."],["Prepucio","Pregue de pel que cobre o glande."],["Freo","Pequeno pregue que une o glande co prepucio; moi sensible."],["Corpos cavernosos","Dúas columnas de tecido eréctil que se enchen de sangue na erección."],["Corpo esponxoso","Tecido eréctil que rodea a uretra e forma o glande."],["Raíz","Parte interna ancorada á pelve, vinculada ao chan pélvico."]]};
+
+const MAS={es:[["Preparar el espacio","Temperatura agradable, toallas, aceite apto para piel, luz suave y silencio."],["Acordar y comunicar","Hablad de límites, zonas permitidas y una palabra o gesto para parar. Se revisa durante toda la sesión."],["Respirar juntos","Unos minutos de respiración diafragmática para bajar el ritmo antes de tocar."],["Espalda y hombros","Presión lenta y constante con la palma, siguiendo la musculatura; nunca sobre la columna directamente."],["Piernas y pies","Movimientos largos de abajo arriba, con pausas en pies y pantorrillas."],["Abdomen y glúteos","Círculos suaves en el sentido de las agujas del reloj; pregunta siempre antes de avanzar de zona."],["Zonas íntimas","Solo con consentimiento explícito y renovado, higiene previa, lubricación adecuada y comunicación continua. El módulo 13 de la academia lo trata con detalle anatómico y de seguridad."],["Cierre y calma","Mantas, agua, silencio y una breve meditación de relajación posterior."]],
+gl:[["Preparar o espazo","Temperatura agradable, toallas, aceite apto para a pel, luz suave e silencio."],["Acordar e comunicar","Falade de límites, zonas permitidas e unha palabra ou xesto para parar. Revísase durante toda a sesión."],["Respirar xuntos","Uns minutos de respiración diafragmática para baixar o ritmo antes de tocar."],["Costas e ombreiros","Presión lenta e constante coa palma, seguindo a musculatura; nunca directamente sobre a columna."],["Pernas e pés","Movementos longos de abaixo arriba, con pausas en pés e pantorrillas."],["Abdome e glúteos","Círculos suaves no sentido das agullas do reloxo; pregunta sempre antes de avanzar de zona."],["Zonas íntimas","Só con consentimento explícito e renovado, hixiene previa, lubricación adecuada e comunicación continua. O módulo 13 da academia trátao con detalle anatómico e de seguridade."],["Peche e calma","Mantas, auga, silencio e unha breve meditación de relaxación posterior."]]};
+
+const MEDS=[
+["root",{es:"Arraigo",gl:"Arraigo"},{es:"Siente el peso del cuerpo y las raíces que te sostienen. Chakra raíz, rojo, en la base de la columna.",gl:"Sente o peso do corpo e as raíces que te sosteñen. Chakra raíz, vermello, na base da columna."}],
+["sac",{es:"Segundo chakra",gl:"Segundo chakra"},{es:"Lleva la atención al bajo vientre. Imagina una luz naranja que se expande con cada respiración.",gl:"Leva a atención ao baixo ventre. Imaxina unha luz laranxa que se expande con cada respiración."}],
+["en",{es:"Energía vital",gl:"Enerxía vital"},{es:"Observa la energía como calor y hormigueo que recorre el cuerpo, sin buscar ni forzar nada.",gl:"Observa a enerxía como calor e formigueo que percorre o corpo, sen buscar nin forzar nada."}],
+["he",{es:"Corazón",gl:"Corazón"},{es:"Coloca una mano en el pecho. Visualiza una luz verde y dorada que crece con cada latido.",gl:"Pon unha man no peito. Visualiza unha luz verde e dourada que medra con cada latexo."}],
+["bo",{es:"Conexión corporal",gl:"Conexión corporal"},{es:"Recorre el cuerpo de los pies a la cabeza, nombrando cada zona y soltándola.",gl:"Percorre o corpo dos pés á cabeza, nomeando cada zona e soltándoa."}],
+["co",{es:"En pareja",gl:"En parella"},{es:"Siéntate frente a otra persona. Sincronizad la respiración y sentid su presencia sin tocar.",gl:"Senta fronte a outra persoa. Sincronizade a respiración e sentide a súa presenza sen tocar."}],
+["gr",{es:"En grupo",gl:"En grupo"},{es:"Siente al grupo como un solo ritmo de respiración, cada persona en su propio espacio.",gl:"Sente o grupo como un só ritmo de respiración, cada persoa no seu propio espazo."}],
+["po",{es:"Relajación tras el masaje",gl:"Relaxación tras a masaxe"},{es:"Deja que el cuerpo integre lo vivido. Nada que hacer: solo descansar y agradecer.",gl:"Deixa que o corpo integre o vivido. Nada que facer: só descansar e agradecer."}]];
+const SC={es:{a:"Ponte cómodo y cierra los ojos. Aquí no hay nada que lograr.",b:"Respira hondo por la nariz, deja que el abdomen se hinche y suelta el aire despacio.",c:"Relaja la frente, la mandíbula, los hombros, los brazos, el pecho, el vientre y las piernas.",s:"Silencio. Quédate con lo que sientas.",z:"Vuelve poco a poco. Mueve los dedos, respira y abre los ojos cuando quieras."},
+gl:{a:"Ponte cómodo e pecha os ollos. Aquí non hai nada que lograr.",b:"Respira fondo polo nariz, deixa que o abdome se infle e solta o aire amodo.",c:"Relaxa a fronte, a mandíbula, os ombreiros, os brazos, o peito, o ventre e as pernas.",s:"Silencio. Queda co que sintas.",z:"Volve pouco a pouco. Move os dedos, respira e abre os ollos cando queiras."}};
+
+const GP=[["br",{es:"Respiración conjunta",gl:"Respiración conxunta"}],["me",{es:"Meditación compartida",gl:"Meditación compartida"}],["ma",{es:"Masaje de manos y espalda (con consentimiento)",gl:"Masaxe de mans e costas (con consentimento)"}]];
+const GPH={es:{br:["Sentaos cómodos. Cada persona en su espacio.","Respirad juntos: inspirar por la nariz, espirar despacio.","Pausa de comunicación: ¿cómo estáis? Cualquiera puede parar.","Seguid respirando a vuestro ritmo.","Cierre: agradeced y volved con calma."],
+me:["Sentaos cómodos. Cada persona en su espacio.","Respirad hondo y soltad la tensión.","Pausa de comunicación: ¿seguimos todos? Cualquiera puede parar.","Silencio compartido. Sentid la presencia del grupo.","Cierre: movéd los dedos y abrid los ojos."],
+ma:["Poneos cómodos y acordad quién da y quién recibe.","Respirad juntos. Quien recibe indica presión y zonas.","Pausa de consentimiento: confirmad con palabras. Se puede parar.","Masaje lento de manos y espalda alta, preguntando a menudo.","Cierre: cambiad de rol si ambos queréis, o descansad en silencio."]},
+gl:{br:["Sentade cómodos. Cada persoa no seu espazo.","Respirade xuntos: inspirar polo nariz, espirar amodo.","Pausa de comunicación: como estades? Calquera pode parar.","Seguide respirando ao voso ritmo.","Peche: agradecede e volvede con calma."],
+me:["Sentade cómodos. Cada persoa no seu espazo.","Respirade fondo e soltade a tensión.","Pausa de comunicación: seguimos todos? Calquera pode parar.","Silencio compartido. Sentide a presenza do grupo.","Peche: movede os dedos e abride os ollos."],
+ma:["Poñédevos cómodos e acordade quen dá e quen recibe.","Respirade xuntos. Quen recibe indica presión e zonas.","Pausa de consentimento: confirmade con palabras. Pódese parar.","Masaxe lenta de mans e costas altas, preguntando a miúdo.","Peche: cambiade de rol se ambos queredes, ou descansade en silencio."]}};
+
+const KL={ini:{c:3,r:3,n:10},med:{c:5,r:5,n:12},adv:{c:8,r:8,n:15}};
+const KN={ini:{es:"Iniciación",gl:"Iniciación"},med:{es:"Intermedio",gl:"Intermedio"},adv:{es:"Avanzado",gl:"Avanzado"}};
+
+const FAQ={es:{anat:["Anatomía","El pene tiene dos cuerpos cavernosos y un cuerpo esponjoso que rodea la uretra; el glande, el prepucio y el frenillo son las zonas más sensibles. Mira el glosario y el módulo 3."],seg:["Seguridad","Higiene, uñas cortas, lubricante adecuado, presión suave y parar ante cualquier dolor. Ninguna práctica debe causar daño."],kegel:["Kegel","Contrae como si frenaras la orina, sostén sin apretar glúteos ni abdomen y relaja del todo. La relajación importa tanto como la contracción."],cons:["Consentimiento","Debe ser libre, informado, específico y revocable. Se pregunta antes y durante, y un no o una duda significa parar."]},
+gl:{anat:["Anatomía","O pene ten dous corpos cavernosos e un corpo esponxoso que rodea a uretra; o glande, o prepucio e o freo son as zonas máis sensibles. Mira o glosario e o módulo 3."],seg:["Seguridade","Hixiene, uñas curtas, lubricante axeitado, presión suave e parar ante calquera dor. Ningunha práctica debe causar dano."],kegel:["Kegel","Contrae coma se frases a ouriña, sostén sen apertar glúteos nin abdome e relaxa de todo. A relaxación importa tanto como a contracción."],cons:["Consentimento","Debe ser libre, informado, específico e revogable. Pregúntase antes e durante, e un non ou unha dúbida significa parar."]}};
+
+let lang=localStorage.pz_lang||'es';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=k=>I[lang][k]||k,L=o=>o[lang];
+const done=()=>JSON.parse(localStorage.pz_done||'[]');
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* audio */
+let AC,master,nodes=[],bowlT;
+function audio(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=+$('#vol').value;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}
+function beep(f=520,d=.25){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.15,AC.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function startSound(kind){stopSound();if(kind==='none')return;audio();
+if(kind==='pad'){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=600;const g=AC.createGain();g.gain.value=.25;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.08;lg.gain.value=.12;lfo.connect(lg).connect(g.gain);[110,165,220.5].forEach(x=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=x;o.connect(f);o.start();nodes.push(o)});f.connect(g).connect(master);lfo.start();nodes.push(lfo)}
+else{const hit=()=>{const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.frequency.value=432;o2.frequency.value=433.5;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.4,AC.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+9);o.connect(g);o2.connect(g);g.connect(master);o.start();o2.start();o.stop(AC.currentTime+9);o2.stop(AC.currentTime+9)};hit();bowlT=setInterval(hit,14000)}}
+function stopSound(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearInterval(bowlT)}
+$('#vol').oninput=e=>{if(master)master.gain.value=+e.target.value};
+
+/* voice */
+function speak(txt,gender){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='gl'?'gl-ES':'es-ES';const vs=speechSynthesis.getVoices();let v=vs.filter(x=>x.lang.toLowerCase().startsWith(lang==='gl'?'gl':'es'));if(!v.length)v=vs.filter(x=>x.lang.toLowerCase().startsWith('es'));const hint=gender==='m'?/jorge|diego|male|hombre|pablo/i:/monica|paula|female|mujer|helena|lucia/i;const pick=v.find(x=>hint.test(x.name))||v[0];if(pick)u.voice=pick;u.rate=.85;u.pitch=gender==='m'?.85:1;speechSynthesis.speak(u)}
+
+/* generic step runner */
+function runner(steps,show,end,voice){let i=0,tm,stopped=false;const next=()=>{if(stopped)return;if(i>=steps.length){end(true);return}const s=steps[i++];show(s,i,steps.length);if(voice&&s.say)speak(s.say,voice);tm=setTimeout(next,s.d*1000)};next();return{stop(){stopped=true;clearTimeout(tm);if('speechSynthesis' in window)speechSynthesis.cancel();end(false)}}}
+
+/* nav */
+function go(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$$('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;save('pz_lang',lang);render()});
+
+/* academy */
+function renderMods(){const d=done();$('#mods').innerHTML=L(MODS).map((m,i)=>`<div class="mod ${d.includes(i)?'done':''}"><input type="checkbox" id="m${i}" ${d.includes(i)?'checked':''}><label for="m${i}"><b>${i+1}.</b> ${m}</label></div>`).join('');
+$$('#mods input').forEach((c,i)=>c.onchange=()=>{let d=done();d=c.checked?[...d,i]:d.filter(x=>x!==i);save('pz_done',JSON.stringify(d));renderMods()});
+$('#pbar').style.width=d.length/16*100+'%';$('#ptxt').textContent=d.length+' / 16'}
+function nextLesson(){const d=done(),i=MODS.es.findIndex((_,k)=>!d.includes(k));return i<0?t('allDone'):t('nextT')+(i+1)+'. '+L(MODS)[i]}
+
+/* ALFA */
+function say(txt,c){const m=document.createElement('div');m.className='m '+c;m.textContent=txt;$('#chat').append(m);$('#chat').scrollTop=1e5}
+function ask(k){const f=L(FAQ);if(k==='next'){say(t('next'),'u');say(nextLesson(),'a')}else{say(f[k][0],'u');say(f[k][1],'a')}}
+function chips(){$('#chips').innerHTML=Object.entries(L(FAQ)).map(([k,v])=>`<button class="chip" data-k="${k}">${v[0]}</button>`).join('')+`<button class="chip" data-k="next">${t('next')}</button>`;$$('#chips .chip').forEach(c=>c.onclick=()=>ask(c.dataset.k))}
+function free(){const q=$('#q').value.trim().toLowerCase();if(!q)return;$('#q').value='';say(q,'u');const map={anat:/anat|lingam|glande|prepucio|freo|frenillo/,seg:/segur|hig|dolor|dor\b|lesi/,kegel:/kegel|pelvi|pélvi|chan/,cons:/consent/,next:/sigui|segui|next|lecci|lección/};const k=Object.keys(map).find(x=>map[x].test(q));if(!k)return say(t('unk'),'a');say(k==='next'?nextLesson():L(FAQ)[k][1],'a')}
+$('#send').onclick=free;$('#q').onkeydown=e=>{if(e.key==='Enter')free()};
+
+/* meditation */
+let med=null,bsess=null;
+function setOrb(o,l,scale){$(o).style.transform=`scale(${scale})`;if(l)$(l).textContent=''}
+$('#breath').onclick=()=>{if(bsess){bsess.stop();return}audio();const cyc=[{k:'inh',d:4,s:1.25},{k:'hold',d:4,s:1.25},{k:'exh',d:6,s:.8}];let seq=[];for(let i=0;i<30;i++)seq.push(...cyc);bsess=runner(seq.map(c=>({...c})),s=>{$('#olab').textContent=t(s.k);$('#orb').style.transitionDuration=s.d+'s';$('#orb').style.transform=`scale(${s.s})`},()=>{bsess=null;$('#olab').textContent='';$('#orb').style.transform='scale(1)';$('#breath').textContent=t('breath')});$('#breath').textContent=t('stop')};
+$('#mplay').onclick=()=>{audio();const k=$('#msel').value,m=MEDS.find(x=>x[0]===k),mins=+$('#mdur').value,g=$('#mvoice').value,sc=L(SC);
+const w=[[sc.a,1],[sc.b,2],[sc.c,3],[L(m[2]),3],[sc.s,mins>8?6:3],[sc.z,1]],tot=w.reduce((a,x)=>a+x[1],0);
+const steps=w.map(x=>({say:x[0],d:Math.max(8,x[1]*mins*60/tot)}));
+startSound($('#msnd').value);$('#mplay').hidden=true;$('#mstop').hidden=false;
+med=runner(steps,s=>{$('#mstage').textContent=s.say},ok=>{stopSound();$('#mplay').hidden=false;$('#mstop').hidden=true;$('#mstage').textContent=ok?t('done'):t('idle');med=null},g)};
+$('#mstop').onclick=()=>med&&med.stop();
+
+/* kegel */
+let ksess=null;
+function klog(){const l=JSON.parse(localStorage.pz_kegel||'[]');$('#klog').innerHTML=l.length?l.slice(-6).reverse().map(x=>`<div class="mod"><span>${x.d} · ${L(KN[x.l])} · ${x.n} ${t('sess')}</span></div>`).join(''):t('noLog')}
+$('#kgo').onclick=()=>{audio();const lv=$('#klv').value,c=KL[lv],steps=[];for(let i=0;i<c.n;i++){steps.push({k:'con',d:c.c,f:700},{k:'rel',d:c.r,f:440})}
+$('#kgo').hidden=true;$('#kstop').hidden=false;
+ksess=runner(steps,s=>{$('#kstage').textContent=t(s.k);$('#klab').textContent=s.d+'s';$('#korb').style.transitionDuration='1s';$('#korb').style.transform=s.k==='con'?'scale(.8)':'scale(1.2)';beep(s.f)},ok=>{$('#kgo').hidden=false;$('#kstop').hidden=true;$('#korb').style.transform='scale(1)';$('#klab').textContent='';$('#kstage').textContent=ok?t('done'):t('idle');if(ok){const l=JSON.parse(localStorage.pz_kegel||'[]');l.push({d:new Date().toLocaleDateString(lang==='gl'?'gl-ES':'es-ES'),l:lv,n:c.n});save('pz_kegel',JSON.stringify(l))}klog();ksess=null})};
+$('#kstop').onclick=()=>ksess&&ksess.stop();
+
+/* group */
+let gsess=null;
+function gcons(){const n=Math.min(12,Math.max(2,+$('#gn').value||2));$('#gc').innerHTML=Array.from({length:n},(_,i)=>`<label class="mod"><input type="checkbox" class="gck"><span><b>${t('consL')} ${i+1}.</b> ${t('consC')}</span></label>`).join('');$$('.gck').forEach(c=>c.onchange=gchk);gchk()}
+function gchk(){$('#ggo').disabled=!$$('.gck').every(c=>c.checked)}
+$('#gn').onchange=gcons;
+$('#ggo').onclick=()=>{audio();const p=$('#gp').value,ph=L(GPH)[p],steps=ph.map((x,i)=>({say:x,d:i===4?25:40}));$('#gview').hidden=false;$('#ggo').hidden=true;$('#gstop').hidden=false;startSound('pad');
+gsess=runner(steps,(s,i,n)=>{$('#gstage').textContent=s.say;$('#glab').textContent=i+'/'+n;$('#gorb').style.transform=`scale(${1+(i%2)*.2})`},ok=>{stopSound();$('#ggo').hidden=false;$('#gstop').hidden=true;$('#gstage').textContent=ok?t('done'):t('idle');gsess=null},'f')};
+$('#gstop').onclick=()=>gsess&&gsess.stop();
+
+/* render */
+function render(){document.documentElement.lang=lang;$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+renderMods();
+$('#gloss').innerHTML=L(GL).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('');
+$('#masL').innerHTML=L(MAS).map((s,i)=>`<div class="card"><h3 style="font-size:1.3rem">${i+1}. ${s[0]}</h3><p style="color:var(--mu)">${s[1]}</p></div>`).join('');
+const ms=$('#msel'),mv=ms.value;ms.innerHTML=MEDS.map(m=>`<option value="${m[0]}">${L(m[1])}</option>`).join('');if(mv)ms.value=mv;
+const kv=$('#klv').value;$('#klv').innerHTML=Object.keys(KL).map(k=>`<option value="${k}">${L(KN[k])}</option>`).join('');if(kv)$('#klv').value=kv;
+const gv=$('#gp').value;$('#gp').innerHTML=GP.map(g=>`<option value="${g[0]}">${L(g[1])}</option>`).join('');if(gv)$('#gp').value=gv;
+$('#chat').innerHTML='';say(t('fi'),'a');chips();klog();gcons();
+if(!bsess)$('#breath').textContent=t('breath')}
+render();go('home');
+if(!localStorage.pz_adult)$('#gate').classList.add('on');
+$('#gok').onclick=()=>{save('pz_adult','1');$('#gate').classList.remove('on')};
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+</script>
+</body>
+</html>
