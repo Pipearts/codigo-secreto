@@ -71,9 +71,40 @@ nav button.on{color:var(--gold)}
 #gate .card{max-width:460px}
 .vol{display:flex;align-items:center;gap:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora::before,.aurora::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);animation:dr 24s ease-in-out infinite alternate}
+.aurora::before{background:#6b34c4;opacity:.38;left:-18vmax;top:-22vmax}
+.aurora::after{background:#d6a84f;opacity:.16;right:-22vmax;bottom:-26vmax;animation-delay:-9s}
+@keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+body{background:var(--bg)}
+.card{background:#ffffff0b;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff1c;box-shadow:0 10px 40px #00000040}
+.t{--c:#8a67d1;position:relative;overflow:hidden;background:#ffffff0b;backdrop-filter:blur(14px);border:1px solid #ffffff1c;min-height:160px}
+.t::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.32;right:-50px;top:-50px;transition:opacity .3s}
+.t:hover::before{opacity:.6}
+.t i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),#ffffff30);font-size:1.4rem;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.hero h1{background:linear-gradient(120deg,#f8e7bd,#d6a84f 45%,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.09em}
+.lotus{filter:drop-shadow(0 0 34px #8a67d199)}
+.orb{box-shadow:0 0 70px #8a67d166,inset 0 0 40px #8a67d133;background:radial-gradient(circle at 35% 30%,#b79cff55,#d6a84f22 60%,#0000)}
+.btn{box-shadow:0 8px 24px #d6a84f33}
+.logo{background:linear-gradient(90deg,#f8e7bd,#d6a84f);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #0008}
+.liq{--t:3s;--g:#3b9bff88;position:relative;width:min(280px,74vw);aspect-ratio:1;margin:18px auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#2a1c3a,#0b0610);border:2px solid #ffffff33;box-shadow:0 0 80px var(--g),inset 0 0 40px #000a;transition:box-shadow 1.2s}
+.liq .w{position:absolute;left:-40%;width:180%;aspect-ratio:1;border-radius:41%;top:125%;transition:top var(--t) ease-in-out;animation:sp 9s linear infinite}
+.liq .wr{background:linear-gradient(#ff7272,#c0102e);opacity:.93}
+.liq .wb{background:linear-gradient(#7ccaff,#1e5fd6);opacity:.93;animation-duration:13s}
+@keyframes sp{to{transform:rotate(360deg)}}
+.liq::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 18%,#ffffff48,transparent 38%);pointer-events:none}
+.liqt{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;text-shadow:0 2px 14px #000b;pointer-events:none}
+.liqt b{font:300 4.6rem/1 Fraunces,serif}.liqt small{font-size:.95rem;color:#fffb}
+.stat{flex:1;min-width:90px;text-align:center;padding:12px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff1c}
+.stat b{display:block;font:300 2rem Fraunces,serif;color:var(--gold)}.stat span{font-size:.8rem;color:var(--mu)}
+.stage.big{font-size:1.3rem;line-height:1.55;margin:14px 0;min-height:8em;text-align:left}
+#gm{border-color:#d6a84f55}
 </style>
 </head>
 <body>
+<div class="aurora"></div>
 <div id="gate" role="dialog" aria-modal="true"><div class="card">
 <h2 data-t="gateT"></h2><p class="lead" data-t="gateP"></p>
 <div class="row"><button class="btn" id="gok" data-t="gateY"></button><a class="btn g" href="https://www.google.com" data-t="gateN" style="text-decoration:none"></a></div></div></div>
@@ -89,11 +120,11 @@ nav button.on{color:var(--gold)}
 <svg class="lotus" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#d6a84f" stroke-width="1.2">
 <ellipse cx="100" cy="62" rx="22" ry="48" opacity=".9"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(40 100 100)" opacity=".7" stroke="#8a67d1"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(-40 100 100)" opacity=".7" stroke="#8a67d1"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(80 100 100)" opacity=".45"/><ellipse cx="100" cy="62" rx="22" ry="48" transform="rotate(-80 100 100)" opacity=".45"/><circle cx="100" cy="100" r="9" fill="#d6a84f" stroke="none"/></g></svg></div>
 <div class="grid">
-<button class="t" data-go="acad"><i>📖</i><b data-t="nAcad"></b><span data-t="dAcad"></span></button>
-<button class="t" data-go="med"><i>🪷</i><b data-t="nMed"></b><span data-t="dMed"></span></button>
-<button class="t" data-go="mas"><i>🤲</i><b data-t="nMas"></b><span data-t="dMas"></span></button>
-<button class="t" data-go="keg"><i>⏱️</i><b data-t="nKeg"></b><span data-t="dKeg"></span></button>
-<button class="t" data-go="grp"><i>👥</i><b data-t="nGrp"></b><span data-t="dGrp"></span></button></div>
+<button class="t" data-go="acad" style="--c:#d6a84f"><i>📖</i><b data-t="nAcad"></b><span data-t="dAcad"></span></button>
+<button class="t" data-go="med" style="--c:#8a67d1"><i>🪷</i><b data-t="nMed"></b><span data-t="dMed"></span></button>
+<button class="t" data-go="mas" style="--c:#c2603f"><i>🤲</i><b data-t="nMas"></b><span data-t="dMas"></span></button>
+<button class="t" data-go="keg" style="--c:#e04a5a"><i>⏱️</i><b data-t="nKeg"></b><span data-t="dKeg"></span></button>
+<button class="t" data-go="grp" style="--c:#3fa7a0"><i>👥</i><b data-t="nGrp"></b><span data-t="dGrp"></span></button></div>
 </section>
 
 <section class="view" id="v-acad">
@@ -115,7 +146,7 @@ nav button.on{color:var(--gold)}
 <label><span data-t="med"></span> <select id="msel"></select></label>
 <label><span data-t="dur"></span> <select id="mdur"><option>5</option><option selected>10</option><option>15</option><option>20</option></select> min</label>
 <label><span data-t="voice"></span> <select id="mvoice"><option value="f" data-t="vf"></option><option value="m" data-t="vm"></option></select></label></div>
-<div class="row" style="margin-top:12px"><label><span data-t="snd"></span> <select id="msnd"><option value="pad" data-t="sPad"></option><option value="bowl" data-t="sBowl"></option><option value="none" data-t="sNone"></option></select></label>
+<div class="row" style="margin-top:12px"><label><span data-t="sNat"></span> <select id="mnat"><option value="ocean" data-t="oOcean"></option><option value="rain" data-t="oRain"></option><option value="forest" data-t="oForest"></option><option value="none" data-t="sNone"></option></select></label> <label><span data-t="sIns"></span> <select id="mins"><option value="bowl" data-t="oBowl"></option><option value="handpan" data-t="oHandpan"></option><option value="none" data-t="sNone"></option></select></label>
 <label class="vol">🔈<input type="range" id="vol" min="0" max="1" step=".05" value=".4"></label></div>
 <div class="row" style="margin-top:14px"><button class="btn" id="mplay" data-t="play"></button><button class="btn stop" id="mstop" data-t="stop" hidden></button></div></div>
 <p class="note" data-t="musicNote"></p>
@@ -123,16 +154,20 @@ nav button.on{color:var(--gold)}
 
 <section class="view" id="v-mas">
 <h2 data-t="nMas"></h2><p class="lead" data-t="masP"></p>
+<div class="card" id="gm"><h3 data-t="gmT"></h3><p class="lead" data-t="gmP"></p>
+<label class="mod"><input type="checkbox" id="gmok"><span data-t="gmC"></span></label>
+<div class="row"><label><span data-t="voice"></span> <select id="gmvoice"><option value="f" data-t="vf"></option><option value="m" data-t="vm"></option></select></label><button class="btn" id="gmgo" data-t="play" disabled></button><button class="btn stop" id="gmstop" data-t="stop" hidden></button></div>
+<div id="gmview" hidden><div class="stage big" id="gmst"></div><div class="row" id="gmgate" style="justify-content:center" hidden><button class="btn" id="gmyes" data-t="gmYes"></button><button class="btn g" id="gmno" data-t="gmNo"></button></div><div class="bar"><div id="gmbar"></div></div></div></div>
 <div id="masL"></div>
 <p class="note" data-t="masNote"></p>
 </section>
 
 <section class="view" id="v-keg">
 <h2 data-t="nKeg"></h2><p class="lead" data-t="kegP"></p>
-<div class="card"><div class="stage" id="kstage" data-t="idle"></div><div class="orb" id="korb"><span id="klab"></span></div>
+<div class="card"><div class="stage" id="kstage" data-t="idle"></div><div class="liq" id="liq"><div class="w wb" id="wb"></div><div class="w wr" id="wr"></div><div class="liqt"><b id="klab"></b><small id="krep"></small></div></div>
 <div class="row" style="justify-content:center"><select id="klv"></select><button class="btn" id="kgo" data-t="play"></button><button class="btn stop" id="kstop" data-t="stop" hidden></button></div></div>
 <p class="note" data-t="kegNote"></p>
-<h3 data-t="log"></h3><div class="card" id="klog"></div>
+<div class="row" id="kstats" style="margin-bottom:14px"></div><h3 data-t="log"></h3><div class="card" id="klog"></div>
 </section>
 
 <section class="view" id="v-grp">
@@ -146,6 +181,7 @@ nav button.on{color:var(--gold)}
 <div class="card" id="gview" hidden><div class="stage" id="gstage"></div><div class="orb" id="gorb"><span id="glab"></span></div></div>
 <p class="note" data-t="grpNote"></p>
 </section>
+<div class="row" style="justify-content:center;margin-top:30px"><button class="btn g" id="exp" data-t="exp"></button></div>
 </main>
 
 <nav>
@@ -185,6 +221,36 @@ gateT:"Só para adultos",gateP:"PRESENZA é unha app educativa de benestar corpo
 inh:"Inspira",hold:"Sostén",exh:"Espira",con:"Contrae",rel:"Relaxa",done:"Sesión completada. Grazas.",
 fi:"Ola, son ALFA. Acompáñote na aprendizaxe. Pregúntame ou escolle un tema.",next:"Seguinte lección",nextT:"Recomendo continuar con: ",allDone:"Completaches todos os módulos. Repite a sesión integrada cando queiras.",unk:"Non teño unha resposta exacta. Proba con anatomía, seguridade, Kegel, consentimento ou seguinte lección."}};
 
+Object.assign(I.es,{sNat:"Naturaleza",sIns:"Instrumento",oOcean:"Océano",oRain:"Lluvia",oForest:"Bosque",oBowl:"Cuenco tibetano",oHandpan:"Handpan",prep:"Prepárate",reps:"repeticiones",days:"días",exp:"Descargar guiones para grabar voces",
+gmT:"Masaje guiado con ALFA",gmP:"Sesión paso a paso con lenguaje claro y anatómico, voz cercana y pausas para confirmar el consentimiento. Contenido educativo explícito para adultos.",gmC:"Soy adulto y entiendo que este contenido es explícito y educativo. Solo lo uso con el consentimiento libre de todas las personas implicadas.",gmYes:"Sí, continuamos",gmNo:"Parar"});
+Object.assign(I.gl,{sNat:"Natureza",sIns:"Instrumento",oOcean:"Océano",oRain:"Choiva",oForest:"Bosque",oBowl:"Cunca tibetana",oHandpan:"Handpan",prep:"Prepárate",reps:"repeticións",days:"días",exp:"Descargar guións para gravar voces",
+gmT:"Masaxe guiada con ALFA",gmP:"Sesión paso a paso con linguaxe clara e anatómica, voz próxima e pausas para confirmar o consentimento. Contido educativo explícito para adultos.",gmC:"Son adulto e entendo que este contido é explícito e educativo. Só o uso co consentimento libre de todas as persoas implicadas.",gmYes:"Si, continuamos",gmNo:"Parar"});
+const GM={es:[
+["Antes de empezar, hablad con calma. Quien recibe dice qué le apetece y qué no, y qué zonas quedan fuera. Acordad una palabra o un gesto para parar. Cualquiera puede parar o cambiar de idea en cualquier momento, sin dar explicaciones. Cuando los dos lo tengáis claro, pulsa continuar.",0,1],
+["Preparad el espacio. Manos limpias, uñas cortas, una toalla debajo, aceite corporal y lubricante a base de agua a mano. Que haya calor y poca luz.",30],
+["Quien recibe se tumba boca arriba y respira hondo, llevando el aire al abdomen. Quien da se coloca a un lado y respira al mismo ritmo. No hay prisa y no hay nada que conseguir.",45],
+["Empieza por el pecho, los hombros y los brazos. Desliza las palmas con calidez, con presión media y movimientos largos. Pregunta de vez en cuando: ¿así está bien?",60],
+["Baja por el abdomen y las piernas con círculos amplios. Detente en los muslos y acércate a las ingles con calma, sin tocar aún los genitales. Observa cómo responde su respiración.",60],
+["Ahora toca preguntar con claridad: ¿quieres que continúe hacia tus genitales? Espera un sí claro. Si hay duda, no continuamos y seguimos con el masaje corporal. Pulsa continuar solo si la respuesta es sí.",0,1],
+["Pon lubricante en tus manos y caliéntalo antes de tocar. Empieza por los testículos y el escroto con la yema de los dedos: caricias suaves, sin apretar ni tirar, porque es una zona delicada. El periné, entre el escroto y el ano, se masajea con círculos pequeños y presión suave.",60],
+["Con la mano bien lubricada, rodea el pene sin apretar y desliza desde la base hacia el glande, despacio. Alterna una mano y otra, o usa las dos. Cambia la presión y la velocidad según lo que te diga o muestre.",70],
+["El glande y el frenillo, la pequeña unión bajo el glande, son las zonas más sensibles. Usa mucha lubricación y poca presión, y pregunta. Si hay molestia, suaviza o cambia de zona. El prepucio, si lo hay, se desliza con suavidad, nunca a la fuerza.",70],
+["Alterna ritmos lentos con pausas y vuelve también al resto del cuerpo. La excitación sube y baja, y eso es normal. Quien recibe respira hondo y relaja el suelo pélvico y las nalgas. La erección y la eyaculación no son el objetivo: si llegan, se acogen con calma; si no, la experiencia es igual de válida.",80],
+["Reduce el ritmo poco a poco. Deja la mano quieta sobre el vientre o el pecho y respirad juntos. Dad el tiempo que haga falta.",50],
+["Cuidad el final: agua, una manta y un rato de silencio. Después, hablad de cómo ha ido: qué os ha gustado, qué cambiaríais y qué os ha costado. Gracias por cuidaros.",45]],
+gl:[
+["Antes de comezar, falade con calma. Quen recibe di que lle apetece e que non, e que zonas quedan fóra. Acordade unha palabra ou un xesto para parar. Calquera pode parar ou cambiar de idea en calquera momento, sen dar explicacións. Cando os dous o teñades claro, preme continuar.",0,1],
+["Preparade o espazo. Mans limpas, uñas curtas, unha toalla debaixo, aceite corporal e lubricante de base acuosa á man. Que haxa calor e pouca luz.",30],
+["Quen recibe deitase boca arriba e respira fondo, levando o aire ao abdome. Quen dá colócase a un lado e respira ao mesmo ritmo. Non hai présa e non hai nada que lograr.",45],
+["Comeza polo peito, os ombreiros e os brazos. Esvara as palmas con calidez, con presión media e movementos longos. Pregunta de cando en vez: así está ben?",60],
+["Baixa polo abdome e as pernas con círculos amplos. Detente nas coxas e achégate ás virillas con calma, sen tocar aínda os xenitais. Observa como responde a súa respiración.",60],
+["Agora toca preguntar con claridade: queres que continúe cara aos teus xenitais? Agarda un si claro. Se hai dúbida, non continuamos e seguimos coa masaxe corporal. Preme continuar só se a resposta é si.",0,1],
+["Pon lubricante nas túas mans e quéntao antes de tocar. Comeza polos testículos e o escroto coa polpa dos dedos: carantoñas suaves, sen apertar nin tirar, porque é unha zona delicada. O perineo, entre o escroto e o ano, masaxéase con círculos pequenos e presión suave.",60],
+["Coa man ben lubricada, rodea o pene sen apertar e esvara desde a base cara ao glande, amodo. Alterna unha man e outra, ou usa as dúas. Cambia a presión e a velocidade segundo o que che diga ou amose.",70],
+["O glande e o freo, a pequena unión baixo o glande, son as zonas máis sensibles. Usa moita lubricación e pouca presión, e pregunta. Se hai molestia, suaviza ou cambia de zona. O prepucio, se o hai, esvara con suavidade, nunca á forza.",70],
+["Alterna ritmos lentos con pausas e volve tamén ao resto do corpo. A excitación sobe e baixa, e iso é normal. Quen recibe respira fondo e relaxa o chan pélvico e as nádegas. A erección e a exaculación non son o obxectivo: se chegan, acóllense con calma; se non, a experiencia é igual de válida.",80],
+["Reduce o ritmo pouco a pouco. Deixa a man quieta sobre o ventre ou o peito e respirade xuntos. Dade o tempo que faga falta.",50],
+["Coidade o final: auga, unha manta e un rato de silencio. Despois, falade de como foi: que vos gustou, que cambiariades e que vos custou. Grazas por coidarvos.",45]]};
 const MODS={es:["Introducción al tantra y sus tradiciones","Anatomía masculina integral","Anatomía del lingam: glande, prepucio, frenillo, cuerpos cavernosos, cuerpo esponjoso y raíz","Fisiología sexual masculina","Los siete chakras y su interpretación tradicional","Respiración consciente y diafragmática","Meditación y conciencia corporal","Suelo pélvico y ejercicios Kegel","Relajación muscular y control de tensiones","Masaje corporal integral","Masaje de espalda, piernas, pies, abdomen y glúteos","Introducción al masaje del lingam","Masaje tántrico genital: anatomía, sensibilidad, higiene, lubricación y comunicación","Meditación tántrica compartida","Prácticas para parejas y grupos de adultos","Integración de una sesión completa"],
 gl:["Introdución ao tantra e as súas tradicións","Anatomía masculina integral","Anatomía do lingam: glande, prepucio, freo, corpos cavernosos, corpo esponxoso e raíz","Fisioloxía sexual masculina","Os sete chakras e a súa interpretación tradicional","Respiración consciente e diafragmática","Meditación e conciencia corporal","Chan pélvico e exercicios Kegel","Relaxación muscular e control das tensións","Masaxe corporal integral","Masaxe de costas, pernas, pés, abdome e glúteos","Introdución á masaxe do lingam","Masaxe tántrica xenital: anatomía, sensibilidade, hixiene, lubricación e comunicación","Meditación tántrica compartida","Prácticas para parellas e grupos de adultos","Integración dunha sesión completa"]};
 
@@ -227,20 +293,39 @@ const done=()=>JSON.parse(localStorage.pz_done||'[]');
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 /* audio */
-let AC,master,nodes=[],bowlT;
-function audio(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=+$('#vol').value;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}
-function beep(f=520,d=.25){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.15,AC.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
-function startSound(kind){stopSound();if(kind==='none')return;audio();
-if(kind==='pad'){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=600;const g=AC.createGain();g.gain.value=.25;const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.08;lg.gain.value=.12;lfo.connect(lg).connect(g.gain);[110,165,220.5].forEach(x=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=x;o.connect(f);o.start();nodes.push(o)});f.connect(g).connect(master);lfo.start();nodes.push(lfo)}
-else{const hit=()=>{const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.frequency.value=432;o2.frequency.value=433.5;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.4,AC.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+9);o.connect(g);o2.connect(g);g.connect(master);o.start();o2.start();o.stop(AC.currentTime+9);o2.stop(AC.currentTime+9)};hit();bowlT=setInterval(hit,14000)}}
-function stopSound(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearInterval(bowlT)}
-$('#vol').oninput=e=>{if(master)master.gain.value=+e.target.value};
+let AC,master,rev,nodes=[],timers=[],files=[],playing=false;
+function mkRev(){const n=AC.sampleRate*3.8,b=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}const v=AC.createConvolver();v.buffer=b;return v}
+function audio(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=+$('#vol').value;master.connect(AC.destination);rev=mkRev();const rg=AC.createGain();rg.gain.value=.9;rev.connect(rg).connect(master)}if(AC.state==='suspended')AC.resume()}
+function beep(f=520,d=.35){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.09,AC.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);g.connect(rev);o.start();o.stop(AC.currentTime+d)}
+function noise(brown){const n=AC.sampleRate*5,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w*.5}const s=AC.createBufferSource();s.buffer=b;s.loop=true;return s}
+function lfo(hz,depth,target){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=hz;g.gain.value=depth;o.connect(g).connect(target);o.start();nodes.push(o)}
+function chain(src,type,f,q,gain,dest){const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=gain;src.connect(fl).connect(g).connect(dest||master);src.start();nodes.push(src);return{fl,g}}
+function loop(fn,a,b){const go=()=>{if(!playing)return;fn();timers.push(setTimeout(go,a+Math.random()*(b-a)))};timers.push(setTimeout(go,1200))}
+function chirp(){const t0=AC.currentTime,n=2+Math.floor(Math.random()*3),b=2300+Math.random()*1700;for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain(),s=t0+i*.17;o.frequency.setValueAtTime(b,s);o.frequency.exponentialRampToValueAtTime(b*1.38,s+.09);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.045,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.13);o.connect(g);g.connect(master);g.connect(rev);o.start(s);o.stop(s+.15)}}
+function tone(f,amp,dec,t0){const g=AC.createGain();g.connect(master);g.connect(rev);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(amp,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+dec);const o=AC.createOscillator();o.frequency.value=f;o.connect(g);o.start(t0);o.stop(t0+dec+.1)}
+function bowl(){const f=[196,220,261.6,293.7][Math.floor(Math.random()*4)],t0=AC.currentTime;[[1,.22,14],[1.004,.16,13],[2.76,.09,9],[5.4,.045,6],[8.93,.02,4]].forEach(p=>tone(f*p[0],p[1],p[2],t0))}
+function pluck(){const sc=[146.8,174.6,196,220,261.6,293.7,349.2,392],f=sc[Math.floor(Math.random()*sc.length)],t0=AC.currentTime;tone(f,.2,3,t0);tone(f*2,.06,1.6,t0);tone(f*3.01,.02,.8,t0);if(Math.random()<.4){const f2=sc[Math.floor(Math.random()*sc.length)];tone(f2,.14,2.6,t0+.42)}}
+function synth(k){
+if(k==='ocean'){const a=chain(noise(1),'lowpass',420,.7,.55);lfo(.09,.38,a.g.gain);const b=chain(noise(0),'bandpass',1800,.4,.05);lfo(.09,.045,b.g.gain)}
+else if(k==='rain'){const a=chain(noise(0),'highpass',900,.5,.3);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7500;a.g.disconnect();a.g.connect(lp).connect(master);lfo(.15,.05,a.g.gain);const b=chain(noise(1),'lowpass',300,.5,.18)}
+else if(k==='forest'){const a=chain(noise(1),'bandpass',520,.9,1.3);lfo(.05,260,a.fl.frequency);lfo(.11,.4,a.g.gain);loop(chirp,4000,10000)}
+else if(k==='bowl'){bowl();loop(bowl,15000,22000)}
+else if(k==='handpan'){loop(pluck,2300,5200)}}
+function layer(k){const a=new Audio('audio/music/'+k+'.mp3');a.loop=true;a.volume=+$('#vol').value;a.onerror=()=>{if(playing)synth(k)};files.push(a);a.play().catch(()=>{})}
+function startSound(nat,ins){stopSound();audio();playing=true;[nat,ins].forEach(k=>{if(k&&k!=='none')layer(k)})}
+function stopSound(){playing=false;nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];timers.forEach(clearTimeout);timers=[];files.forEach(a=>{a.pause();a.src=''});files=[]}
+$('#vol').oninput=e=>{const v=+e.target.value;if(master)master.gain.value=v;files.forEach(a=>a.volume=v)};
 
 /* voice */
-function speak(txt,gender){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='gl'?'gl-ES':'es-ES';const vs=speechSynthesis.getVoices();let v=vs.filter(x=>x.lang.toLowerCase().startsWith(lang==='gl'?'gl':'es'));if(!v.length)v=vs.filter(x=>x.lang.toLowerCase().startsWith('es'));const hint=gender==='m'?/jorge|diego|male|hombre|pablo/i:/monica|paula|female|mujer|helena|lucia/i;const pick=v.find(x=>hint.test(x.name))||v[0];if(pick)u.voice=pick;u.rate=.85;u.pitch=gender==='m'?.85:1;speechSynthesis.speak(u)}
+let curAud=null,vq=0;
+function rankVoice(g){const vs=speechSynthesis.getVoices(),pre=lang==='gl'?['gl']:['es-es','es'];let pool=vs.filter(v=>pre.some(p=>v.lang.toLowerCase().replace('_','-').startsWith(p)));if(!pool.length)pool=vs.filter(v=>v.lang.toLowerCase().startsWith('es'));
+const q=v=>(/natural|neural|online/i.test(v.name)?6:0)+(/premium|enhanced|siri|google/i.test(v.name)?3:0)+(v.lang.toLowerCase().startsWith('es-es')?1:0)+(g==='m'?(/jorge|alvaro|álvaro|pablo|diego|enrique|miguel|male|hombre/i.test(v.name)?4:0):(/elvira|monica|mónica|paula|lucia|lucía|laia|helena|marisol|female|mujer/i.test(v.name)?4:0));return pool.sort((a,b)=>q(b)-q(a))[0]}
+function stopVoice(){clearTimeout(vq);if(curAud){curAud.onerror=null;curAud.pause();curAud=null}if('speechSynthesis' in window)speechSynthesis.cancel()}
+function tts(txt,g){if(!('speechSynthesis' in window))return;const parts=txt.match(/[^.!?:]+[.!?:]*/g)||[txt];let i=0;const nx=()=>{if(i>=parts.length)return;const u=new SpeechSynthesisUtterance(parts[i++].trim());u.lang=lang==='gl'?'gl-ES':'es-ES';const v=rankVoice(g);if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.pitch=g==='m'?.9:1.02;u.onend=()=>{vq=setTimeout(nx,650)};speechSynthesis.speak(u)};nx()}
+function speak(txt,g,id){stopVoice();if(id){const a=new Audio('audio/'+lang+'/'+(g==='m'?'m':'f')+'/'+id+'.mp3');a.onerror=()=>{if(curAud===a){curAud=null;tts(txt,g)}};curAud=a;a.play().catch(()=>{});return}tts(txt,g)}
 
 /* generic step runner */
-function runner(steps,show,end,voice){let i=0,tm,stopped=false;const next=()=>{if(stopped)return;if(i>=steps.length){end(true);return}const s=steps[i++];show(s,i,steps.length);if(voice&&s.say)speak(s.say,voice);tm=setTimeout(next,s.d*1000)};next();return{stop(){stopped=true;clearTimeout(tm);if('speechSynthesis' in window)speechSynthesis.cancel();end(false)}}}
+function runner(steps,show,end,voice){let i=0,tm,stopped=false;const self={stop(){stopped=true;clearTimeout(tm);stopVoice();end(false)},go(){next()}};const next=()=>{clearTimeout(tm);if(stopped)return;if(i>=steps.length){stopVoice();end(true);return}const s=steps[i++];show(s,i,steps.length);if(voice&&s.say)speak(s.say,voice,s.id);if(s.gate)return;tm=setTimeout(next,s.d*1000)};next();return self}
 
 /* nav */
 function go(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));scrollTo(0,0)}
@@ -266,17 +351,20 @@ function setOrb(o,l,scale){$(o).style.transform=`scale(${scale})`;if(l)$(l).text
 $('#breath').onclick=()=>{if(bsess){bsess.stop();return}audio();const cyc=[{k:'inh',d:4,s:1.25},{k:'hold',d:4,s:1.25},{k:'exh',d:6,s:.8}];let seq=[];for(let i=0;i<30;i++)seq.push(...cyc);bsess=runner(seq.map(c=>({...c})),s=>{$('#olab').textContent=t(s.k);$('#orb').style.transitionDuration=s.d+'s';$('#orb').style.transform=`scale(${s.s})`},()=>{bsess=null;$('#olab').textContent='';$('#orb').style.transform='scale(1)';$('#breath').textContent=t('breath')});$('#breath').textContent=t('stop')};
 $('#mplay').onclick=()=>{audio();const k=$('#msel').value,m=MEDS.find(x=>x[0]===k),mins=+$('#mdur').value,g=$('#mvoice').value,sc=L(SC);
 const w=[[sc.a,1],[sc.b,2],[sc.c,3],[L(m[2]),3],[sc.s,mins>8?6:3],[sc.z,1]],tot=w.reduce((a,x)=>a+x[1],0);
-const steps=w.map(x=>({say:x[0],d:Math.max(8,x[1]*mins*60/tot)}));
-startSound($('#msnd').value);$('#mplay').hidden=true;$('#mstop').hidden=false;
+const ids=['med-a','med-b','med-c','med-'+k,'med-s','med-z'];const steps=w.map((x,j)=>({say:x[0],id:ids[j],d:Math.max(8,x[1]*mins*60/tot)}));
+startSound($('#mnat').value,$('#mins').value);$('#mplay').hidden=true;$('#mstop').hidden=false;
 med=runner(steps,s=>{$('#mstage').textContent=s.say},ok=>{stopSound();$('#mplay').hidden=false;$('#mstop').hidden=true;$('#mstage').textContent=ok?t('done'):t('idle');med=null},g)};
 $('#mstop').onclick=()=>med&&med.stop();
 
 /* kegel */
-let ksess=null;
-function klog(){const l=JSON.parse(localStorage.pz_kegel||'[]');$('#klog').innerHTML=l.length?l.slice(-6).reverse().map(x=>`<div class="mod"><span>${x.d} · ${L(KN[x.l])} · ${x.n} ${t('sess')}</span></div>`).join(''):t('noLog')}
-$('#kgo').onclick=()=>{audio();const lv=$('#klv').value,c=KL[lv],steps=[];for(let i=0;i<c.n;i++){steps.push({k:'con',d:c.c,f:700},{k:'rel',d:c.r,f:440})}
+let ksess=null,ktk;
+function klog(){const l=JSON.parse(localStorage.pz_kegel||'[]'),days=[...new Set(l.map(x=>x.d))];
+$('#kstats').innerHTML=`<div class="stat"><b>${l.length}</b><span>${t('sess')}</span></div><div class="stat"><b>${l.reduce((a,x)=>a+x.n,0)}</b><span>${t('reps')}</span></div><div class="stat"><b>${days.length}</b><span>${t('days')}</span></div>`;
+$('#klog').innerHTML=l.length?l.slice(-6).reverse().map(x=>`<div class="mod"><span>${x.d} · ${L(KN[x.l])} · ${x.n} ${t('reps')}</span></div>`).join(''):t('noLog')}
+function liq(k,sec){const g=$('#liq');g.style.setProperty('--t',sec+'s');if(k==='con'){$('#wr').style.top='-40%';$('#wb').style.top='125%';g.style.setProperty('--g','#ff3b4e99')}else{$('#wr').style.top='125%';$('#wb').style.top='50%';g.style.setProperty('--g','#3b9bff99')}}
+$('#kgo').onclick=()=>{audio();const lv=$('#klv').value,c=KL[lv],steps=[{k:'prep',d:3}];for(let i=1;i<=c.n;i++)steps.push({k:'con',d:c.c,i,f:660},{k:'rel',d:c.r,i,f:392});
 $('#kgo').hidden=true;$('#kstop').hidden=false;
-ksess=runner(steps,s=>{$('#kstage').textContent=t(s.k);$('#klab').textContent=s.d+'s';$('#korb').style.transitionDuration='1s';$('#korb').style.transform=s.k==='con'?'scale(.8)':'scale(1.2)';beep(s.f)},ok=>{$('#kgo').hidden=false;$('#kstop').hidden=true;$('#korb').style.transform='scale(1)';$('#klab').textContent='';$('#kstage').textContent=ok?t('done'):t('idle');if(ok){const l=JSON.parse(localStorage.pz_kegel||'[]');l.push({d:new Date().toLocaleDateString(lang==='gl'?'gl-ES':'es-ES'),l:lv,n:c.n});save('pz_kegel',JSON.stringify(l))}klog();ksess=null})};
+ksess=runner(steps,s=>{clearInterval(ktk);let r=s.d;$('#kstage').textContent=t(s.k);$('#klab').textContent=r;$('#krep').textContent=s.i?s.i+' / '+c.n:'';liq(s.k==='con'?'con':'rel',s.k==='prep'?2:s.d);if(s.f){beep(s.f);if(navigator.vibrate)navigator.vibrate(s.k==='con'?60:25)}ktk=setInterval(()=>{r--;if(r>0)$('#klab').textContent=r},1000)},ok=>{clearInterval(ktk);$('#kgo').hidden=false;$('#kstop').hidden=true;$('#klab').textContent='';$('#krep').textContent='';liq('rel',1.5);$('#kstage').textContent=ok?t('done'):t('idle');if(ok){const l=JSON.parse(localStorage.pz_kegel||'[]');l.push({d:new Date().toLocaleDateString(lang==='gl'?'gl-ES':'es-ES'),l:lv,n:c.n});save('pz_kegel',JSON.stringify(l))}klog();ksess=null})};
 $('#kstop').onclick=()=>ksess&&ksess.stop();
 
 /* group */
@@ -284,9 +372,19 @@ let gsess=null;
 function gcons(){const n=Math.min(12,Math.max(2,+$('#gn').value||2));$('#gc').innerHTML=Array.from({length:n},(_,i)=>`<label class="mod"><input type="checkbox" class="gck"><span><b>${t('consL')} ${i+1}.</b> ${t('consC')}</span></label>`).join('');$$('.gck').forEach(c=>c.onchange=gchk);gchk()}
 function gchk(){$('#ggo').disabled=!$$('.gck').every(c=>c.checked)}
 $('#gn').onchange=gcons;
-$('#ggo').onclick=()=>{audio();const p=$('#gp').value,ph=L(GPH)[p],steps=ph.map((x,i)=>({say:x,d:i===4?25:40}));$('#gview').hidden=false;$('#ggo').hidden=true;$('#gstop').hidden=false;startSound('pad');
+$('#ggo').onclick=()=>{audio();const p=$('#gp').value,ph=L(GPH)[p],steps=ph.map((x,i)=>({say:x,d:i===4?25:40}));$('#gview').hidden=false;$('#ggo').hidden=true;$('#gstop').hidden=false;startSound('forest','bowl');
 gsess=runner(steps,(s,i,n)=>{$('#gstage').textContent=s.say;$('#glab').textContent=i+'/'+n;$('#gorb').style.transform=`scale(${1+(i%2)*.2})`},ok=>{stopSound();$('#ggo').hidden=false;$('#gstop').hidden=true;$('#gstage').textContent=ok?t('done'):t('idle');gsess=null},'f')};
 $('#gstop').onclick=()=>gsess&&gsess.stop();
+
+/* guided massage */
+let gms=null;
+$('#gmok').onchange=e=>$('#gmgo').disabled=!e.target.checked;
+$('#gmgo').onclick=()=>{audio();const st=L(GM).map((x,i)=>({say:x[0],d:x[1],gate:x[2],id:'gm-'+i}));$('#gmview').hidden=false;$('#gmgo').hidden=true;$('#gmstop').hidden=false;startSound('forest','bowl');
+gms=runner(st,(s,i,n)=>{$('#gmst').textContent=s.say;$('#gmbar').style.width=i/n*100+'%';$('#gmgate').hidden=!s.gate},ok=>{stopSound();$('#gmgo').hidden=false;$('#gmstop').hidden=true;$('#gmgate').hidden=true;if(!ok)$('#gmview').hidden=true;else $('#gmst').textContent=t('done');gms=null},$('#gmvoice').value)};
+$('#gmyes').onclick=()=>{$('#gmgate').hidden=true;gms&&gms.go()};
+$('#gmno').onclick=()=>gms&&gms.stop();
+$('#gmstop').onclick=()=>gms&&gms.stop();
+$('#exp').onclick=()=>{const o={};['es','gl'].forEach(l=>{o[l]={};['a','b','c','s','z'].forEach(k=>o[l]['med-'+k]=SC[l][k]);MEDS.forEach(m=>o[l]['med-'+m[0]]=m[2][l]);GM[l].forEach((x,i)=>o[l]['gm-'+i]=x[0])});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='guiones.json';a.click()};
 
 /* render */
 function render(){document.documentElement.lang=lang;$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
