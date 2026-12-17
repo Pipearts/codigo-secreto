@@ -34,7 +34,7 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid
 <div class="mut" id="ist"></div></div>
 <div class="card" id="play" style="display:none">
 <div class="row" style="justify-content:space-between"><b id="pname"></b><span id="st"></span><button id="stop" data-t="close"></button></div>
-<div id="seq"></div><div id="kb"></div></div>
+<canvas id="stf" style="width:100%;height:190px;display:block"></canvas><div id="kb"></div></div>
 <div class="row"><button id="t1" class="on" data-t="lessons"></button><button id="t2" data-t="songs"></button><button id="t3" data-t="mine"></button></div>
 <div id="list"></div>
 <div id="add" class="card" style="display:none"><b data-t="addTitle"></b>
@@ -77,13 +77,13 @@ for(let m=LO;m<=HI;m++)if([1,3,6,8,10].includes(m%12)){const k=document.createEl
 for(const m in KEY){KEY[m].onpointerdown=e=>{e.preventDefault();input(+m,true)}}}
 let ac;function tone(m){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.8)}catch(e){}}
 let seq=[],idx=0,err=0,cur=null;
-function start(id,name,q){if(!q||!q.length)return;cur=id;seq=q;idx=0;err=0;$('#play').style.display='';$('#pname').textContent=name;$('#seq').innerHTML=q.map((m,i)=>`<span class="n" id="n${i}">${nm(m)}</span>`).join('');mark();$('#play').scrollIntoView({behavior:'smooth'})}
+function start(id,name,q){if(!q||!q.length)return;cur=id;seq=q;idx=0;err=0;$('#play').style.display='';$('#pname').textContent=name;clef=q.reduce((a,b)=>a+b,0)/q.length<58?'b':'t';scroll=0;mark();$('#play').scrollIntoView({behavior:'smooth'})}
 function mark(){Object.values(KEY).forEach(k=>k.classList.remove('next'));if(idx<seq.length){KEY[seq[idx]]?.classList.add('next');$('#st').textContent=t('wait')}
-seq.forEach((_,i)=>{const e=$('#n'+i);e.className='n'+(i<idx?' done':i===idx?' cur':'')})}
+}
 function flash(m,c){const k=KEY[m];if(!k)return;k.classList.add(c);setTimeout(()=>k.classList.remove(c),250)}
 function input(m,screen){if(screen||mode==='midi')tone(m);if(!cur||idx>=seq.length){flash(m,'ok');return}
 const good=mode==='mic'&&!screen?m%12===seq[idx]%12:m===seq[idx];
-if(good){flash(seq[idx],'ok');idx++;mark();if(idx>=seq.length){const s=err===0?3:err<=3?2:1;st[cur]=Math.max(st[cur]||0,s);save();$('#st').textContent=t('done')+err+' '+'★'.repeat(s);render()}}else{err++;flash(m,'err')}}
+if(good){flash(seq[idx],'ok');idx++;mark();if(idx>=seq.length){const s=err===0?3:err<=3?2:1;st[cur]=Math.max(st[cur]||0,s);save();$('#st').textContent=t('done')+err+' '+'★'.repeat(s);render()}}else{err++;bad=performance.now();flash(m,'err')}}
 $('#stop').onclick=()=>{cur=null;$('#play').style.display='none'};
 // MIDI
 let midiAcc;async function useMidi(){mode='midi';stopMic();render();try{midiAcc=midiAcc||await navigator.requestMIDIAccess();const bind=()=>{const ins=[...midiAcc.inputs.values()];ins.forEach(i=>i.onmidimessage=e=>{const[s,n,v]=e.data;if((s&0xf0)===0x90&&v>0)input(n)});$('#ist').textContent=ins.length?t('midiOk')+ins.map(i=>i.name).join(', '):t('midiNo')};midiAcc.onstatechange=bind;bind()}catch(e){$('#ist').textContent=t('midiNo')}}
@@ -109,5 +109,25 @@ $('#sv').onclick=()=>{const q=parse($('#sd').value||'');const n=$('#sn').value.t
 $('#lang').onchange=e=>{lang=e.target.value;localStorage.lang=lang;render();if(mode==='midi')useMidi();if(mode==='mic')$('#ist').textContent=t('micOk')};
 $('#bm').onclick=useMidi;$('#bk').onclick=useMic;$('#bs').onclick=()=>{mode='screen';stopMic();$('#ist').textContent=t('scr');render()};
 [1,2,3].forEach(i=>$('#t'+i).onclick=()=>{tab=i;render()});
-buildKb();render();$('#ist').textContent=t('scr');
+
+// Pentagrama con scroll horizontal y cursor
+let clef='t',scroll=0,bad=0;const DS=[0,0,1,1,2,3,3,4,4,5,5,6],SP=72,CX=120;
+const stp=m=>(Math.floor(m/12)-1)*7+DS[m%12];
+function draw(){requestAnimationFrame(draw);const c=$('#stf');if(!cur||c.offsetParent===null)return;
+const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+const fg=getComputedStyle(document.body).color,AC='#e0603a',OK='#2e9e6a',g=12,base=clef==='t'?30:18,bot=h/2+g*2,Y=s=>bot-(s-base)*g/2;
+scroll+=(idx*SP-scroll)*.15;x.strokeStyle=fg;x.fillStyle=fg;x.lineWidth=1;
+for(let i=0;i<5;i++){x.beginPath();x.moveTo(0,bot-i*g);x.lineTo(w,bot-i*g);x.stroke()}
+x.textBaseline='middle';x.textAlign='left';x.font="50px 'Noto Music','Segoe UI Symbol','Apple Symbols',serif";x.fillText(clef==='t'?'\u{1D11E}':'\u{1D122}',10,clef==='t'?bot-g*1.7:bot-g*2.6);
+const hot=performance.now()-bad<350;x.strokeStyle=hot?'#d33':AC;x.globalAlpha=.55;x.lineWidth=3;x.beginPath();x.moveTo(CX,bot-g*4-34);x.lineTo(CX,bot+34);x.stroke();x.globalAlpha=1;
+seq.forEach((m,i)=>{const nx=CX+i*SP-scroll;if(nx<64||nx>w+20)return;const s=stp(m),y=Y(s),col=i<idx?OK:i===idx?(hot?'#d33':AC):fg;
+x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+if(s<base)for(let k=base-2;k>=s;k-=2){x.beginPath();x.moveTo(nx-11,Y(k));x.lineTo(nx+11,Y(k));x.stroke()}
+if(s>base+8)for(let k=base+10;k<=s;k+=2){x.beginPath();x.moveTo(nx-11,Y(k));x.lineTo(nx+11,Y(k));x.stroke()}
+x.beginPath();x.ellipse(nx,y,7,5,-.3,0,7);x.fill();x.lineWidth=1.5;x.beginPath();
+if(s<base+4){x.moveTo(nx+6.5,y);x.lineTo(nx+6.5,y-34)}else{x.moveTo(nx-6.5,y);x.lineTo(nx-6.5,y+34)}x.stroke();
+x.textAlign='center';if([1,3,6,8,10].includes(m%12)){x.font='18px serif';x.fillText('\u266F',nx-17,y)}
+x.font='11px system-ui';x.fillText(nm(m),nx,h-8)});}
+buildKb();render();draw();$('#ist').textContent=t('scr');
 </script></body></html>
