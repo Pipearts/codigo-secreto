@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traidores a bordo</title>
+<meta name="claude:search" content="Juego de cartas de piratas con roles ocultos para 3 a 8 personas que se pasan un solo móvil. Faroles, cofre del tesoro y motines, en castellano y galego, con estética de cubierta de barco.">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--mar:#0d3440;--hondo:#071f28;--vela:#efe3c2;--tinta:#26170d;--oro:#e2ab3b;--sangre:#a3362a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:repeating-radial-gradient(circle at 50% -30%,var(--mar) 0 38px,var(--hondo) 40px 42px);color:var(--vela);font:17px/1.45 Alegreya,Georgia,serif}
+main{max-width:32rem;margin:auto;padding:16px}
+h1,h2{font-family:'Pirata One',Georgia,serif;font-weight:400;color:var(--oro);margin:.4em 0;text-align:center;line-height:1.05}
+h1{font-size:3.2rem}h2{font-size:2rem}
+button,input{font:inherit;border-radius:6px;padding:11px 14px}
+button{background:var(--oro);color:var(--tinta);border:0;border-bottom:4px solid #8a641b;font-weight:700;cursor:pointer;width:100%;margin:5px 0}
+button.s{background:transparent;color:var(--vela);border:1px solid var(--vela)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff}
+input{width:100%;margin:4px 0;background:var(--vela);color:var(--tinta);border:0}
+.fila{display:flex;gap:8px}
+.perg{background:var(--vela);color:var(--tinta);border-radius:4px 18px;padding:14px 16px;margin:12px 0;box-shadow:inset 0 0 30px #9b6b3177}
+.perg h2{color:var(--sangre)}
+.carta{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;font:2rem 'Pirata One',serif;border:3px double var(--oro);background:var(--vela);color:var(--tinta)}
+.carta small{font:14px Alegreya,serif}
+.carta.sel{outline:4px solid var(--sangre)}
+.mano{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cofre{font-size:4rem;text-align:center}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+let L='es';try{L=localStorage.getItem('lang')||'es'}catch(e){}
+const t=(es,gl)=>L==='gl'?gl:es;
+const app=document.getElementById('app');
+let G=null,vista=inicio,nombres=['','',''];
+function h(tag,txt,cls,fn){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;app.appendChild(e);return e}
+const btn=(x,fn,c)=>h('button',x,c,fn);
+function caja(titulo,...ps){const d=h('div',null,'perg');[titulo,...ps].forEach((x,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=x;d.appendChild(e)});return d}
+function pintar(){app.innerHTML='';document.documentElement.lang=L;const f=h('div',null,'fila');['es','gl'].forEach(l=>{const b=btn(l==='es'?'Castellano':'Galego',()=>{L=l;try{localStorage.setItem('lang',l)}catch(e){}pintar()},L===l?'':'s');f.appendChild(b)});vista()}
+function ir(v){vista=v;pintar();scrollTo(0,0)}
+function mezcla(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function inicio(){
+ h('h1',t('Traidores a bordo','Traidores a bordo'));
+ caja(t('Un cofre, un motín','Un cofre, un motín'),t('De 3 a 8 jugadores con un solo móvil. Los piratas llenan el cofre; los amotinados lo sabotean sin que se note.','De 3 a 8 xogadores cun só móbil. Os piratas enchen o cofre; os amotinados sabótano sen que se note.'));
+ nombres.forEach((n,i)=>{const e=h('input');e.value=n;e.maxLength=16;e.placeholder=t('Jugador ','Xogador ')+(i+1);e.setAttribute('aria-label',e.placeholder);e.oninput=()=>nombres[i]=e.value});
+ if(nombres.length<8)btn(t('Añadir jugador','Engadir xogador'),()=>{nombres.push('');pintar()},'s');
+ if(nombres.length>3)btn(t('Quitar el último','Quitar o último'),()=>{nombres.pop();pintar()},'s');
+ btn(t('Cada uno con su móvil','Cadaquén co seu móbil'),()=>ir(online));
+ btn(t('Jugar con un solo móvil','Xogar cun só móbil'),empezar);
+ btn(t('Cómo se juega','Como se xoga'),()=>ir(reglas),'s');
+ btn(t('De dónde viene este juego','De onde vén este xogo'),()=>ir(origen),'s');
+}
+const volver=()=>btn(t('Volver','Volver'),()=>ir(inicio));
+function reglas(){
+ h('h2',t('Cómo se juega','Como se xoga'));
+ caja(t('Tu turno','A túa quenda'),t('Haz una sola cosa: meter un botín en el cofre (y decir en voz alta cuánto vale, mintiendo si quieres) o usar una carta de acción. Después robas hasta tener 3.','Fai unha soa cousa: meter un botín no cofre (e dicir en voz alta canto vale, mentindo se queres) ou usar unha carta de acción. Despois roubas ata ter 3.'),t('Con 3 tablas delante caes al agua y se descubre tu rol.','Con 3 táboas diante caes á auga e descóbrese o teu rol.'));
+ caja(t('Ganan los piratas','Gañan os piratas'),t('Si un pirata abre el cofre al empezar su turno y llega al objetivo, o si todos los amotinados caen al agua.','Se un pirata abre o cofre ao comezar a súa quenda e chega ao obxectivo, ou se todos os amotinados caen á auga.'));
+ caja(t('Ganan los amotinados','Gañan os amotinados'),t('Si el cofre se abre sin llegar, si quedan tantos amotinados como piratas o si se acaba el mazo.','Se o cofre se abre sen chegar, se quedan tantos amotinados coma piratas ou se remata o mazo.'));
+ volver();
+}
+function origen(){
+ h('h2',t('De dónde viene','De onde vén'));
+ caja(t('El juego','O xogo'),t('Traîtres à bord es un juego de cartas francés de Jean-Xia Chou y Romain Chemiere, ilustrado por Laura Bazzoni. Esta es una adaptación no oficial para jugar entre amigos.','Traîtres à bord é un xogo de cartas francés de Jean-Xia Chou e Romain Chemiere, ilustrado por Laura Bazzoni. Esta é unha adaptación non oficial para xogar entre amigos.'));
+ caja(t('Su familia','A súa familia'),t('Pertenece a los juegos de roles ocultos. Uno de los más influyentes es Mafia, creado por Dimitry Davidoff en la URSS en 1986: una minoría que se conoce contra una mayoría que no sabe quién es quién. Después llegó su versión con hombres lobo.','Pertence aos xogos de roles ocultos. Un dos máis influentes é Mafia, creado por Dimitry Davidoff na URSS en 1986: unha minoría que se coñece contra unha maioría que non sabe quen é quen. Despois chegou a súa versión con homes lobo.'),t('Aquí hay una diferencia: la prueba no son solo las palabras, también un cofre boca abajo que esconde lo que hizo cada uno.','Aquí hai unha diferenza: a proba non son só as palabras, tamén un cofre boca abaixo que agocha o que fixo cadaquén.'));
+ caja(t('Los piratas de verdad','Os piratas de verdade'),t('Muchas tripulaciones de los siglos XVII y XVIII firmaban un código, votaban a su capitán y repartían el botín por partes. El paseo por la tabla, en cambio, es sobre todo cosa de la literatura.','Moitas tripulacións dos séculos XVII e XVIII asinaban un código, votaban o seu capitán e repartían o botín por partes. O paseo pola táboa, en cambio, é sobre todo cousa da literatura.'));
+ volver();
+}
+
+function empezar(){
+ const n=nombres.length;
+ const roles=mezcla(Array(n).fill('P').fill('M',0,n>5?2:1));
+ const planchas={3:6,4:8,5:10,6:14,7:18,8:22}[n];
+ const cartas=[];[['+1',20],['0',10],['-2',12],['T',planchas],['L',3],['V',3],['B',3],['F',3]].forEach(([c,k])=>{for(;k--;)cartas.push(c)});
+ mezcla(cartas);
+ G={meta:{3:5,4:8,5:11,6:6,7:9,8:12}[n],mazo:cartas,cofre:[],turno:0,log:[],
+  j:nombres.map((x,i)=>({n:x.trim()||t('Jugador ','Xogador ')+(i+1),r:roles[i],m:cartas.splice(0,3),tab:0,vivo:true}))};
+ pase(0,()=>verRol(0));
+}
+function pase(i,sig){ir(()=>{h('h2',t('Pasa el móvil a ','Pasa o móbil a ')+G.j[i].n);h('div','🏴‍☠️','cofre');btn(t('Soy ','Son ')+G.j[i].n,()=>ir(sig))})}
+const rol=r=>r==='P'?t('Pirata leal','Pirata leal'):t('Amotinado','Amotinado');
+function verRol(i){
+ caja(rol(G.j[i].r),G.j[i].r==='P'?t('Llena el cofre y descubre a los traidores.','Enche o cofre e descobre os traidores.'):t('Sabotea el cofre sin que te descubran.','Sabotea o cofre sen que te descubran.'));
+ btn(t('Ocultar','Agochar'),()=>i+1<G.j.length?pase(i+1,()=>verRol(i+1)):ir(cubierta));
+}
+const total=()=>G.cofre.reduce((s,c)=>s+Number(c),0);
+function cubierta(){
+ const p=G.j[G.turno];
+ h('h2',t('En cubierta','En cuberta'));
+ h('div','💰','cofre');
+ caja(t('Turno de ','Quenda de ')+p.n,t('Cartas en el cofre: ','Cartas no cofre: ')+G.cofre.length+t('. Objetivo: ','. Obxectivo: ')+G.meta+t('. Cartas en el mazo: ','. Cartas no mazo: ')+G.mazo.length,...G.j.map(x=>x.n+': '+(x.vivo?'🪵'.repeat(x.tab)||t('sin tablas','sen táboas'):t('al agua, era ','na auga, era ')+rol(x.r))));
+ if(G.log.length)caja(t('Cuaderno de bitácora','Caderno de bitácora'),...G.log.slice(-4).map(f=>f()));
+ btn(t('Coger el móvil: ','Coller o móbil: ')+p.n,()=>pase(G.turno,mano));
+ btn(t('Abandonar la partida','Abandonar a partida'),function(){},'s').onclick=e=>{const b=e.target;if(b.dataset.ok)ir(inicio);else{b.dataset.ok=1;b.textContent=t('Toca otra vez para abandonar','Toca outra vez para abandonar')}};
+}
+const info={'+1':()=>[t('Botín','Botín'),t('suma 1','suma 1')],'0':()=>[t('Baratija','Trapallada'),t('no suma','non suma')],'-2':()=>[t('Sabotaje','Sabotaxe'),t('resta 2','resta 2')],
+T:()=>[t('Tabla','Táboa'),t('pon una a alguien','ponlle unha a alguén')],L:()=>[t('Catalejo','Catalexo'),t('mira 3 del cofre','mira 3 do cofre')],V:()=>[t('Vacía bolsillos','Baleira petos'),t('cambia su mano','cambia a súa man')],B:()=>[t('Por la borda','Pola borda'),t('tira 2 del cofre','tira 2 do cofre')],F:()=>[t('Pesca milagrosa','Pesca milagreira'),t('roba 3, devuelve 2','rouba 3, devolve 2')]};
+function carta(c,fn){const b=btn(null,fn,'carta');const[a,d]=info[c]();b.append(isNaN(c)?a:c);const s=document.createElement('small');s.textContent=isNaN(c)?d:a+', '+d;b.appendChild(s);return b}
+function mano(){
+ const p=G.j[G.turno];
+ h('h2',p.n+', '+rol(p.r).toLowerCase());
+ const g=h('div',null,'mano');p.m.forEach((c,i)=>g.appendChild(carta(c,()=>jugar(i))));
+ if(p.r==='P'){const b=btn(t('Abrir el cofre (objetivo ','Abrir o cofre (obxectivo ')+G.meta+')',null,'s');b.onclick=()=>{if(b.dataset.ok){const v=total();fin(v>=G.meta?'P':'M',()=>p.n+t(' abrió el cofre: vale ',' abriu o cofre: vale ')+v+'.')}else{b.dataset.ok=1;b.textContent=t('Seguro: si no llega, ganan los amotinados. Toca otra vez','Seguro: se non chega, gañan os amotinados. Toca outra vez')}}}
+}
+function objetivo(titulo,fn){ir(()=>{h('h2',titulo);G.j.forEach((x,i)=>{if(x.vivo&&i!==G.turno)btn(x.n,()=>fn(x))});btn(t('Volver','Volver'),()=>ir(mano),'s')})}
+function jugar(i){
+ const p=G.j[G.turno],c=p.m[i],usar=()=>p.m.splice(i,1);
+ if(!isNaN(c)){ir(()=>{caja(t('Vas a meter un ','Vas meter un ')+c,t('¿Qué le dices a la tripulación? Puedes mentir.','Que lle dis á tripulación? Podes mentir.'));['+1','0','-2'].forEach(v=>btn(t('Digo que es ','Digo que é ')+v,()=>{usar();G.cofre.push(c);cerrar(()=>p.n+t(' dice que metió ',' di que meteu ')+v)}));btn(t('Volver','Volver'),()=>ir(mano),'s')})}
+ else if(c==='T')objetivo(t('¿A quién le pones la tabla?','A quen lle pos a táboa?'),x=>{usar();x.tab++;if(x.tab>=3){x.vivo=false;x.m=[]}cerrar(()=>p.n+t(' puso una tabla a ',' púxolle unha táboa a ')+x.n)});
+ else if(c==='V')objetivo(t('¿Quién vacía los bolsillos?','Quen baleira os petos?'),x=>{usar();x.m=G.mazo.splice(0,3);cerrar(()=>p.n+t(' vació los bolsillos de ',' baleiroulle os petos a ')+x.n)});
+ else if(c==='B'){usar();G.cofre.splice(-2);cerrar(()=>p.n+t(' tiró por la borda cartas del cofre',' tirou pola borda cartas do cofre'))}
+ else if(c==='L'){usar();const v=mezcla(G.cofre.splice(-3));catalejo(v,[])}
+ else{usar();p.m.push(...G.mazo.splice(0,3));pesca([])}
+}
+function catalejo(quedan,orden){ir(()=>{
+ caja(t('Solo para tus ojos','Só para os teus ollos'),quedan.length?t('Toca las cartas en el orden en que vuelven al cofre. La última queda arriba.','Toca as cartas na orde en que volven ao cofre. A última queda enriba.'):t('El cofre está vacío.','O cofre está baleiro.'));
+ const g=h('div',null,'mano');quedan.forEach((c,i)=>g.appendChild(carta(c,()=>{orden.push(c);quedan.splice(i,1);if(quedan.length)catalejo(quedan,orden);else listo()})));
+ const listo=()=>{G.cofre.push(...orden);const n=G.j[G.turno].n;cerrar(()=>n+t(' miró con el catalejo',' mirou co catalexo'))};
+ if(!quedan.length)btn(t('Seguir','Seguir'),listo);
+})}
+function pesca(sel){ir(()=>{
+ const p=G.j[G.turno],k=Math.min(2,p.m.length);
+ caja(t('Pesca milagrosa','Pesca milagreira'),t('Elige 2 cartas para devolver al mazo. La primera que toques quedará arriba.','Escolle 2 cartas para devolver ao mazo. A primeira que toques quedará enriba.'));
+ const g=h('div',null,'mano');p.m.forEach((c,i)=>{const b=carta(c,()=>{const q=sel.indexOf(i);q<0?sel.length<k&&sel.push(i):sel.splice(q,1);pesca(sel)});if(sel.includes(i))b.classList.add('sel');g.appendChild(b)});
+ if(sel.length===k)btn(t('Devolver y terminar','Devolver e rematar'),()=>{G.mazo.unshift(...sel.map(i=>p.m[i]));p.m=p.m.filter((_,i)=>!sel.includes(i));cerrar(()=>p.n+t(' fue de pesca',' foi de pesca'),true)});
+})}
+function cerrar(msg,sinRobar){
+ const p=G.j[G.turno];G.log.push(msg);
+ if(!sinRobar&&p.m.length<3&&G.mazo.length)p.m.push(G.mazo.shift());
+ const vivos=G.j.filter(x=>x.vivo),m=vivos.filter(x=>x.r==='M').length;
+ if(!m)return fin('P',()=>t('Todos los amotinados están en el agua.','Todos os amotinados están na auga.'));
+ if(m>=vivos.length-m)return fin('M',()=>t('Los amotinados ya no están en minoría.','Os amotinados xa non están en minoría.'));
+ if(!G.mazo.length)return fin('M',()=>t('Se ha acabado el mazo.','Rematou o mazo.'));
+ do G.turno=(G.turno+1)%G.j.length;while(!G.j[G.turno].vivo);
+ ir(cubierta);
+}
+function fin(g,motivo){ir(()=>{
+ h('h1',g==='P'?t('Ganan los piratas','Gañan os piratas'):t('Triunfa el motín','Triunfa o motín'));
+ h('div',g==='P'?'⚓':'🏴‍☠️','cofre');
+ caja(t('Así acabó','Así rematou'),motivo(),t('Valor real del cofre: ','Valor real do cofre: ')+total(),...G.j.map(x=>x.n+': '+rol(x.r)));
+ btn(t('Otra partida','Outra partida'),empezar);btn(t('Cambiar jugadores','Cambiar xogadores'),()=>ir(inicio),'s');
+})}
+let peer,cx,conns={},S=null,code=(location.hash.slice(1)||'').toUpperCase(),yo='',host=false,sel=[],aviso='',lobby=[];
+let ID;try{ID=localStorage.getItem('tid')}catch(e){}
+if(!ID){ID=Math.random().toString(36).slice(2);try{localStorage.setItem('tid',ID)}catch(e){}}
+const PRE='pipe-traidores-';
+function online(){
+ h('h2',t('Cada uno con su móvil','Cadaquén co seu móbil'));
+ const n=h('input');n.placeholder=t('Tu nombre','O teu nome');n.maxLength=16;n.value=yo;n.oninput=()=>yo=n.value;
+ btn(t('Crear sala','Crear sala'),crear);
+ const c=h('input');c.placeholder=t('Código de sala','Código de sala');c.maxLength=4;c.value=code;c.oninput=()=>code=c.value.toUpperCase();
+ btn(t('Entrar en la sala','Entrar na sala'),entrar);
+ if(aviso)h('p',aviso);volver();
+}
+const falta=()=>!yo.trim()||!window.Peer;
+function error(es,gl){aviso=t(es,gl);S=null;ir(online)}
+function despierto(){navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}
+function crear(){
+ if(falta())return error('Escribe tu nombre y comprueba la conexión.','Escribe o teu nome e comproba a conexión.');
+ host=true;aviso='';G=null;conns={};lobby=[{id:ID,n:yo.trim()}];
+ code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');
+ peer&&peer.destroy();peer=new Peer(PRE+code);
+ peer.on('open',()=>{despierto();difundir();ir(sala)});
+ peer.on('error',()=>{if(!G)error('No se pudo crear la sala.','Non se puido crear a sala.')});
+ peer.on('disconnected',()=>peer.reconnect());
+ peer.on('connection',c=>c.on('data',d=>{
+  if(d.join){const n=String(d.join).trim().slice(0,16);let x=lobby.find(p=>p.id===d.id);
+   if(!x){if(G||lobby.length>7||!n||lobby.some(p=>p.n.toLowerCase()===n.toLowerCase()))return c.send({no:1});lobby.push(x={id:d.id,n})}
+   conns[x.id]=c;difundir();pintar()}
+  else{const i=lobby.findIndex(p=>conns[p.id]===c);if(G&&i>=0)actuar(i,d)}
+ }));
+}
+function entrar(){
+ if(falta()||code.length!==4)return error('Escribe tu nombre y el código de 4 letras.','Escribe o teu nome e o código de 4 letras.');
+ host=false;aviso='';peer&&peer.destroy();peer=new Peer();
+ peer.on('error',()=>error('No encuentro esa sala.','Non atopo esa sala.'));
+ peer.on('open',()=>{cx=peer.connect(PRE+code,{reliable:true});
+  cx.on('open',()=>{despierto();cx.send({join:yo,id:ID})});
+  cx.on('data',d=>{if(d.no)return error('Nombre repetido, sala llena o partida empezada.','Nome repetido, sala chea ou partida comezada.');S=d;sel=[];ir(sala)});
+  cx.on('close',()=>error('Conexión perdida. Vuelve a entrar con el mismo nombre.','Conexión perdida. Volve entrar co mesmo nome.'));
+ });
+}
+function foto(i){
+ if(!G)return{lobby:lobby.map(p=>p.n),i};
+ const p=G.j[i];
+ return{i,turno:G.turno,meta:G.meta,cofre:G.cofre.length,mazo:G.mazo.length,r:p.r,m:p.m,
+  j:G.j.map(x=>({n:x.n,tab:x.tab,vivo:x.vivo,r:!x.vivo||G.res?x.r:null})),
+  log:G.log.slice(-4).map(f=>doble(f)),res:G.res&&{g:G.res.g,motivo:doble(G.res.m),total:total()},
+  pend:i===G.turno?G.pend:null};
+}
+function doble(f){const a=L;L='es';const es=f();L='gl';const gl=f();L=a;return[es,gl]}
+function difundir(){lobby.forEach((p,i)=>{if(i&&conns[p.id]&&conns[p.id].open)conns[p.id].send(foto(i))});S=foto(0)}
+function repartir(){
+ const guard=ir,n=nombres;nombres=lobby.map(p=>p.n);ir=()=>{};empezar();ir=guard;nombres=n;sel=[];difundir();ir(sala);
+}
+function cerrarRed(msg,sinRobar){
+ const a=ir,b=fin;ir=()=>{};fin=(g,m)=>{G.res={g,m}};G.pend=null;cerrar(msg,sinRobar);ir=a;fin=b;
+}
+function actuar(i,a){
+ if(G.res||i!==G.turno)return;
+ const p=G.j[i],q=G.pend;
+ if(q){
+  if(q.tipo==='L'&&a.k==='orden'&&a.o.length===q.c.length&&new Set(a.o).size===q.c.length&&a.o.every(x=>x in q.c)){G.cofre.push(...a.o.map(x=>q.c[x]));cerrarRed(()=>p.n+t(' miró con el catalejo',' mirou co catalexo'))}
+  else if(q.tipo==='F'&&a.k==='dev'&&new Set(a.s).size===Math.min(2,p.m.length)&&a.s.every(x=>x in p.m)){G.mazo.unshift(...a.s.map(x=>p.m[x]));p.m=p.m.filter((_,x)=>!a.s.includes(x));cerrarRed(()=>p.n+t(' fue de pesca',' foi de pesca'),true)}
+  else return;
+ }else if(a.k==='open'&&p.r==='P'){const v=total();G.res={g:v>=G.meta?'P':'M',m:()=>p.n+t(' abrió el cofre: vale ',' abriu o cofre: vale ')+v+'.'}}
+ else if(a.k==='play'&&a.i in p.m){
+  const c=p.m[a.i],usar=()=>p.m.splice(a.i,1),x=G.j[a.to];
+  if(!isNaN(c)){if(!['+1','0','-2'].includes(a.v))return;usar();G.cofre.push(c);cerrarRed(()=>p.n+t(' dice que metió ',' di que meteu ')+a.v)}
+  else if(c==='T'||c==='V'){if(!x||!x.vivo||x===p)return;usar();
+   if(c==='T'){if(++x.tab>=3){x.vivo=false;x.m=[]}cerrarRed(()=>p.n+t(' puso una tabla a ',' púxolle unha táboa a ')+x.n)}
+   else{x.m=G.mazo.splice(0,3);cerrarRed(()=>p.n+t(' vació los bolsillos de ',' baleiroulle os petos a ')+x.n)}}
+  else if(c==='B'){usar();G.cofre.splice(-2);cerrarRed(()=>p.n+t(' tiró cartas del cofre por la borda',' tirou pola borda cartas do cofre'))}
+  else if(c==='L'){usar();G.pend={tipo:'L',c:mezcla(G.cofre.splice(-3))}}
+  else{usar();p.m.push(...G.mazo.splice(0,3));G.pend={tipo:'F'}}
+ }else return;
+ difundir();pintar();
+}
+const enviar=a=>{sel=[];if(host)actuar(0,a);else cx.send(a)};
+let jug=null;
+function sala(){
+ const s=S,l=L==='gl'?1:0;if(!s)return online();
+ if(s.lobby){h('h2',t('Sala ','Sala ')+code);caja(t('A bordo','A bordo'),...s.lobby);
+  if(host){btn(t('Copiar invitación','Copiar invitación'),()=>navigator.clipboard.writeText(location.href.split('#')[0]+'#'+code),'s');
+   if(s.lobby.length>2)btn(t('Repartir roles','Repartir roles'),repartir);else h('p',t('Hacen falta al menos 3.','Fan falta polo menos 3.'))}
+  else h('p',t('Esperando a que reparta quien creó la sala.','Agardando a que reparta quen creou a sala.'));return}
+ const me=s.j[s.i],mio=s.turno===s.i&&!s.res;
+ if(s.res){h('h1',s.res.g==='P'?t('Ganan los piratas','Gañan os piratas'):t('Triunfa el motín','Triunfa o motín'));
+  caja(t('Así acabó','Así rematou'),s.res.motivo[l],t('Valor del cofre: ','Valor do cofre: ')+s.res.total,...s.j.map(x=>x.n+': '+rol(x.r)));
+  if(host)btn(t('Otra partida','Outra partida'),repartir);return}
+ h('h2',mio?t('Tu turno','A túa quenda'):t('Turno de ','Quenda de ')+s.j[s.turno].n);
+ caja(t('En cubierta','En cuberta'),t('Cofre: ','Cofre: ')+s.cofre+t(' cartas. Objetivo: ',' cartas. Obxectivo: ')+s.meta+t('. Mazo: ','. Mazo: ')+s.mazo,...s.j.map(x=>x.n+': '+(x.vivo?'🪵'.repeat(x.tab)||'⛵':'🌊 '+rol(x.r))),...s.log.map(x=>x[l]));
+ if(!me.vivo)return h('p',t('Estás en el agua. Puedes seguir opinando.','Estás na auga. Podes seguir opinando.'));
+ btn(sel.ver?t('Ocultar mi rol','Agochar o meu rol'):t('Ver mi rol','Ver o meu rol'),()=>{sel.ver=!sel.ver;pintar()},'s');
+ if(sel.ver)h('h2',rol(s.r));
+ const q=s.pend,g=h('div',null,'mano');
+ const marca=(c,i,max,listo)=>{const b=carta(c,()=>{const k=sel.indexOf(i);k<0?sel.length<max&&sel.push(i):sel.splice(k,1);pintar()});if(sel.includes(i)){b.classList.add('sel');b.append(' '+(sel.indexOf(i)+1))}g.appendChild(b);if(i===0&&listo)setTimeout(()=>{if(sel.length===max&&b.isConnected)btn(t('Confirmar','Confirmar'),listo)})};
+ if(q&&q.tipo==='L'){h('p',t('Ordena las cartas; la última queda arriba.','Ordena as cartas; a última queda enriba.'));q.c.forEach((c,i)=>marca(c,i,q.c.length,()=>enviar({k:'orden',o:[...sel]})));if(!q.c.length)btn(t('Seguir','Seguir'),()=>enviar({k:'orden',o:[]}));return}
+ if(q){h('p',t('Elige 2 para devolver; la primera queda arriba.','Escolle 2 para devolver; a primeira queda enriba.'));const k=Math.min(2,s.m.length);s.m.forEach((c,i)=>marca(c,i,k,()=>enviar({k:'dev',s:[...sel]})));return}
+ s.m.forEach((c,i)=>g.appendChild(carta(c,()=>{if(!mio)return;if(c==='B'||c==='L'||c==='F')enviar({k:'play',i});else{jug=i;ir(elegir)}})));
+ if(mio&&s.r==='P'){const b=btn(t('Abrir el cofre','Abrir o cofre'),null,'s');b.onclick=()=>{if(b.dataset.ok)enviar({k:'open'});else{b.dataset.ok=1;b.textContent=t('Toca otra vez para confirmar','Toca outra vez para confirmar')}}}
+}
+function elegir(){
+ const c=S.m[jug],ok=a=>{vista=sala;enviar({k:'play',i:jug,...a});pintar()};
+ if(!isNaN(c)){h('h2',t('¿Qué dices que metes?','Que dis que metes?'));['+1','0','-2'].forEach(v=>btn(v,()=>ok({v})))}
+ else{h('h2',t('¿A quién?','A quen?'));S.j.forEach((x,i)=>{if(x.vivo&&i!==S.i)btn(x.n,()=>ok({to:i}))})}
+ btn(t('Volver','Volver'),()=>ir(sala),'s');
+}
+if(code)vista=online;
+pintar();
+</script>
+</body>
+</html>
